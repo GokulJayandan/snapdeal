@@ -40,9 +40,29 @@ async function boot(){
  const el=id=>document.getElementById(id), money=v=>'₹'+v.toLocaleString('en-IN')
 let selected=0,days=30
 function price([m,p]){return '<s>'+money(m)+'</s> &nbsp;<strong>'+money(p)+'</strong> &nbsp;<em>'+Math.round(100-100*p/m)+'% off</em>'}
+function priceHistory(i){
+ // Simulated demo history: today's point is the real listing price; earlier points are generated
+ // deterministically, with a per-product level so some listings are a good deal and others are not.
+ const p=data[i].prices[1],level=1.03+.07*Math.sin(i*2.399)
+ return Array.from({length:90},(_,j)=>j===89?p:Math.round(p*(level+.09*Math.sin(Math.floor(j/5)*1.3+i)+.04*Math.cos(Math.floor(j/3)+i))))
+}
+function verdict(i){
+ const all=priceHistory(i),p=all[89],avg=Math.round(all.reduce((a,b)=>a+b,0)/all.length),low=Math.min(...all)
+ const ago=89-all.lastIndexOf(low),below=Math.round(100*(avg-p)/avg)
+ if(p<=low*1.03)return{kind:'buy',title:'Great time to buy',text:'Within 3% of the 90-day low of '+money(low)+'.'}
+ if(below>=3)return{kind:'buy',title:'Good time to buy',text:money(p)+' is '+below+'% below the 90-day average of '+money(avg)+'.'}
+ return{kind:'wait',title:'Consider waiting',text:'It was '+money(low)+' '+ago+' days ago. Set a price-drop alert below.'}
+}
+function priceAlert(){
+ const p=data[selected].prices[1],alert=remembered('alerts').find(a=>a&&a.id===selected)
+ const note=el('alertnote')
+ if(!alert){note.textContent='Get a notice in this browser if the price drops to your target. Demo only: no emails or notifications are sent.';return}
+ note.innerHTML=(p<=alert.target?'<b>Price alert:</b> now '+money(p)+', at or below your target of '+money(alert.target)+'.':'Alert set for '+money(alert.target)+' or less. Saved in this browser only (demo).')+' <button type=button id=dropalert>Remove</button>'
+ el('dropalert').onclick=()=>{remember('alerts',remembered('alerts').filter(a=>a&&a.id!==selected));el('target').value='';priceAlert()}
+}
 function trend(){
  const item=data[selected],p=item.prices[1]
- const values=Array.from({length:90},(_,j)=>j===89?p:Math.round(p*(1.07+.09*Math.sin(Math.floor(j/5)*1.3+selected)+.04*Math.cos(Math.floor(j/3)+selected)))).slice(-days)
+ const values=priceHistory(selected).slice(-days)
  const low=Math.min(...values),high=Math.max(...values),x=i=>72+510*i/(days-1),y=v=>10+100*(high-v)/(high-low)
  el('name').textContent=item.name
  el('price').innerHTML=price(item.prices)
@@ -55,6 +75,17 @@ function trend(){
  function point(i){el('dot').setAttribute('cx',x(i));el('dot').setAttribute('cy',y(values[i]));el('read').textContent=(i===days-1?'Listing price':(days-1-i)+' days ago (sample)')+' · '+money(values[i])}
  chart.onpointermove=e=>point(Math.max(0,Math.min(days-1,Math.round(((e.clientX-chart.getScreenCTM().e)/chart.getScreenCTM().a-72)*(days-1)/510))))
  chart.onpointerleave=()=>point(days-1);point(days-1)
+ const v=verdict(selected),box=el('verdict')
+ box.className=v.kind;box.innerHTML='<b>'+v.title+'</b>'+v.text+'<small>Based on simulated 90-day price history (demo).</small>'
+ el('alertform').onsubmit=e=>{
+ e.preventDefault()
+ const target=Math.round(Number(el('target').value))
+ if(!Number.isFinite(target)||target<1){el('alertnote').textContent='Enter a target price in rupees.';return}
+ if(target>=p){el('alertnote').textContent='The listing price '+money(p)+' is already at or below '+money(target)+'.';return}
+ remember('alerts',[...remembered('alerts').filter(a=>a&&a.id!==selected),{id:selected,target}].slice(-50))
+ priceAlert()
+ }
+ priceAlert()
 }
 const side=document.querySelector('details')
 if(innerWidth<=700)side.open=false

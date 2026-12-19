@@ -6,7 +6,7 @@ REA 7.2.0 static analysis was regenerated from `local-app/frontend.js`, a copy o
 
 - Static application route inventory: 1,154 paths.
 - Captured web bundle route inventory: 1,154 paths.
-- Source SHA-256 in both reports: `dbef7de9e9d7cb83ea515f4be8954b76653f3136fee26cefd30366ca8c08f2a6`.
+- Source SHA-256 in both reports: `06b9af99175f75ecd82d1f216e303621cad47ee0dfad9fdda1c312448bdf1eeb`.
 - Observed frontend API candidates: `/api/products`, `/api/state`, `/api/orders`.
 - `verify_routes.py`: passed route set, source digest, served bundle, and endpoint checks.
 
