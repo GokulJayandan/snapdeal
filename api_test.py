@@ -9,7 +9,7 @@ def client():
         return json.load(resp)
     return send
 a,b=client(),client()
-assert len(a('products'))==909 and len(a('products?q=campus'))>=4
+assert len(a('products'))==1066 and len(a('products?q=campus'))>=4
 assert a('products/0')['prices'][1]==1046
 assert a('state')==b('state')
 a('state','PUT',dict(cart={'0-33':1},version=0,saved=[]),422)

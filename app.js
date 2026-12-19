@@ -75,13 +75,71 @@ const buttons=(names)=>names.map(n=>'<button data-shop="'+n+'">'+n+'</button>').
 el('departments').innerHTML=departments.map((n,i)=>'<button data-shop="'+n+'"><img alt="" src="/assets/img'+i+'">'+n+'</button>').join('')
 el('shift').onclick=()=>{const r=el('departments');const forward=r.scrollLeft<r.scrollWidth-r.clientWidth-2;r.scrollTo({left:forward?r.scrollWidth:0,behavior:'smooth'});el('shift').textContent=forward?'‹':'›';el('pop').hidden=true}
 el('departments').onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();el('departments').scrollLeft+=e.deltaY}}
-for(const b of el('departments').children)b.onmouseenter=()=>{
- const d=b.dataset.shop
- el('pop').innerHTML=buttons([d,...new Set(data.filter(a=>a.dept===d).map(a=>a.category))])
- el('pop').hidden=false
+const menuContent=[[[[{"label": "Clothing", "term": "Men's Fashion"}, {"label": "T-Shirts & Polos", "term": "T Shirts for Men"}, {"label": "Shirts", "term": "Shirts for Men"}, {"label": "Jeans", "term": "Jeans for Men"}, {"label": "Trousers & Chinos", "term": "Trousers & Chinos"}, {"label": "Innerwear & Sleepwear", "url": "https://www.snapdeal.com/search?keyword=Innerwear%20%26%20Sleepwear"}, {"label": "View All >", "term": "Men's Fashion"}], [{"label": "Winter Wear", "term": "Men's Fashion"}, {"label": "Jackets", "term": "Jacket for Men"}, {"label": "Sweatshirts", "term": "Sweatshirts"}, {"label": "Sweaters", "term": "Sweater for Men"}, {"label": "Thermals", "url": "https://www.snapdeal.com/search?keyword=Thermals"}], [{"label": "Sportswear", "term": "Men's Fashion"}, {"label": "T-Shirts & Polos", "term": "T Shirts for Men"}, {"label": "Trackpants & Tracksuits", "term": "Tracksuit for Men"}, {"label": "View All >", "term": "Men's Fashion"}], [{"label": "Men's Grooming", "url": "https://www.snapdeal.com/products/perfumes-beauty-mens-grooming"}, {"label": "Shaving Creams & Gels", "url": "https://www.snapdeal.com/products/shaving-foams-creams-gels"}]], [[{"label": "Footwear", "term": "Men's Fashion"}, {"label": "Sports Shoes", "term": "Sports Shoes"}, {"label": "Casual Shoes", "term": "Casual Shoes for Men"}, {"label": "Slippers & Flip Flops", "term": "Slippers for Men"}, {"label": "Sandals & Floaters", "term": "Sandals for Men"}, {"label": "Formal Shoes", "term": "Formal Shoes for Men"}, {"label": "Loafers", "term": "Loafers for Men"}, {"label": "Sneakers", "url": "https://www.snapdeal.com/search?keyword=Sneakers"}, {"label": "Ethnic Footwear", "url": "https://www.snapdeal.com/search?keyword=Ethnic%20Footwear"}, {"label": "Shoe Accessories", "url": "https://www.snapdeal.com/search?keyword=Shoe%20Accessories"}, {"label": "View All >", "term": "Men's Fashion"}], [{"label": "Bags & Luggage", "term": "Men's Fashion"}, {"label": "Backpacks", "term": "Backpacks"}, {"label": "Laptop Bags", "term": "Laptop Bags"}, {"label": "Hiking Bags", "url": "https://www.snapdeal.com/products/bags-hiking-rucksacks"}, {"label": "Luggage & Suitcases", "url": "https://www.snapdeal.com/search?keyword=Luggage%20%26%20Suitcases"}, {"label": "Travel Accessories", "url": "https://www.snapdeal.com/search?keyword=Travel%20Accessories"}, {"label": "Office Bags", "url": "https://www.snapdeal.com/search?keyword=Office%20Bags"}, {"label": "View All >", "term": "Men's Fashion"}]], [[{"label": "Eyewear", "term": "Eyewear"}, {"label": "Sunglasses", "term": "Eyewear"}, {"label": "View All >", "term": "Eyewear"}], [{"label": "Watches", "term": "Watch For Men"}], [{"label": "Jewellery", "term": "Jewellery"}], [{"label": "Accessories", "term": "Men's Fashion"}, {"label": "Wallets", "term": "Wallets"}, {"label": "Belts", "term": "Belts"}, {"label": "Hats & Caps", "url": "https://www.snapdeal.com/products/fashion-caps-hats"}, {"label": "Gift Sets", "url": "https://www.snapdeal.com/search?keyword=Gift%20Sets"}, {"label": "Neckties & Cravats", "url": "https://www.snapdeal.com/search?keyword=Neckties%20%26%20Cravats"}, {"label": "Card Holders", "url": "https://www.snapdeal.com/search?keyword=Card%20Holders"}, {"label": "Keychains", "url": "https://www.snapdeal.com/search?keyword=Keychains"}, {"label": "Suspenders", "url": "https://www.snapdeal.com/search?keyword=Suspenders"}, {"label": "View All >", "term": "Men's Fashion"}]]], [[[{"label": "Ethnic Wear", "term": "Women's Fashion"}, {"label": "Sarees", "term": "Sarees"}, {"label": "Kurtas & Kurtis", "term": "Kurti"}, {"label": "Lehengas", "url": "https://www.snapdeal.com/search?keyword=Lehengas"}, {"label": "Salwar Suits", "term": "Salwar Suits"}, {"label": "Ethnic Bottomwear", "url": "https://www.snapdeal.com/products/women-apparel-ethnic-bottomwear?sort=plrty"}, {"label": "Saree Blouses", "url": "https://www.snapdeal.com/search?keyword=Saree%20Blouses"}, {"label": "View All >", "term": "Women's Fashion"}], [{"label": "Footwear", "term": "Women's Fashion"}, {"label": "Heels", "term": "Heels for Women"}, {"label": "Flats & Sandals", "url": "https://www.snapdeal.com/search?keyword=Flats%20%26%20Sandals"}, {"label": "Slippers & Flip Flops", "term": "Footwear for Women"}, {"label": "Ballerinas", "url": "https://www.snapdeal.com/search?keyword=Ballerinas"}, {"label": "Casual Shoes", "term": "Footwear for Women"}, {"label": "Sports Shoes", "term": "Footwear for Women"}, {"label": "Ethnic Footwear", "url": "https://www.snapdeal.com/search?keyword=Ethnic%20Footwear"}, {"label": "Floater Sandal", "url": "https://www.snapdeal.com/search?keyword=Floater%20Sandal"}, {"label": "View All >", "term": "Women's Fashion"}], [{"label": "Perfumes & Fragrances", "url": "https://www.snapdeal.com/products/fragrances-women"}, {"label": "Perfumes", "url": "https://www.snapdeal.com/search?keyword=Perfumes"}, {"label": "Deodorants", "url": "https://www.snapdeal.com/search?keyword=Deodorants"}]], [[{"label": "Women's Clothing", "term": "Women's Fashion"}, {"label": "Dresses & Gowns", "term": "Dresses for Women"}, {"label": "Tops", "term": "Tops"}, {"label": "T-Shirts", "term": "T Shirt for Women"}, {"label": "Shirts", "term": "Shirts for Women"}, {"label": "Jeans", "term": "Jeans for Women"}, {"label": "Trousers", "url": "https://www.snapdeal.com/search?keyword=Trousers"}, {"label": "Innerwear", "url": "https://www.snapdeal.com/search?keyword=Innerwear"}, {"label": "Nightwear", "url": "https://www.snapdeal.com/search?keyword=Nightwear"}, {"label": "Sportswear & Gymwear", "url": "https://www.snapdeal.com/search?keyword=Sportswear%20%26%20Gymwear"}, {"label": "Tunics", "url": "https://www.snapdeal.com/search?keyword=Tunics"}, {"label": "View All >", "term": "Women's Fashion"}], [{"label": "Winter Wear", "term": "Women's Fashion"}, {"label": "Jacket", "url": "https://www.snapdeal.com/search?keyword=Jacket"}, {"label": "Sweatshirts", "term": "Sweatshirt for Women"}, {"label": "Sweater", "url": "https://www.snapdeal.com/search?keyword=Sweater"}, {"label": "Shrugs", "url": "https://www.snapdeal.com/search?keyword=Shrugs"}, {"label": "View All >", "term": "Women's Fashion"}], [{"label": "Handbags & Clutches", "term": "Handbags & Clutches"}, {"label": "Handbags", "url": "https://www.snapdeal.com/search?keyword=Handbags"}, {"label": "Wallets", "term": "Wallets"}, {"label": "Clutches", "url": "https://www.snapdeal.com/search?keyword=Clutches"}]], [[{"label": "Eyewear", "term": "Eyewear"}, {"label": "Sunglasses", "term": "Eyewear"}, {"label": "Spectacle Frames", "url": "https://www.snapdeal.com/search?keyword=Spectacle%20Frames"}, {"label": "View All >", "term": "Eyewear"}], [{"label": "Watches", "term": "Womens Watches"}], [{"label": "Fashion Jewellery", "term": "Jewellery"}, {"label": "Necklaces & Sets", "term": "Necklace Sets"}, {"label": "Earrings", "url": "https://www.snapdeal.com/search?keyword=Earrings"}, {"label": "Bangles & Bracelets", "url": "https://www.snapdeal.com/search?keyword=Bangles%20%26%20Bracelets"}, {"label": "Pendants & Sets", "url": "https://www.snapdeal.com/search?keyword=Pendants%20%26%20Sets"}, {"label": "View All >", "term": "Jewellery"}], [{"label": "Fashion Accessories", "url": "https://www.snapdeal.com/search?keyword=Fashion%20Accessories"}, {"label": "Hair Accessories", "url": "https://www.snapdeal.com/search?keyword=Hair%20Accessories"}, {"label": "Stoles & Scarves", "url": "https://www.snapdeal.com/products/women-stoles-scarves?sort=plrty"}, {"label": "Socks & Stockings", "url": "https://www.snapdeal.com/products/women-socks-stockings?sort=plrty"}, {"label": "View All >", "url": "https://www.snapdeal.com/search?keyword=Fashion%20Accessories"}]]], [[[{"label": "Kitchenware", "term": "Home & Kitchen"}, {"label": "Cookware & Bakeware", "url": "https://www.snapdeal.com/search?keyword=Cookware%20%26%20Bakeware"}, {"label": "Kitchen Storage", "term": "Organizers"}, {"label": "Dining & Serving", "url": "https://www.snapdeal.com/search?keyword=Dining%20%26%20Serving"}, {"label": "Kitchen Tools", "url": "https://www.snapdeal.com/search?keyword=Kitchen%20Tools"}, {"label": "Pressure Cookers", "url": "https://www.snapdeal.com/search?keyword=Pressure%20Cookers"}, {"label": "Water Bottles", "url": "https://www.snapdeal.com/search?keyword=Water%20Bottles"}, {"label": "Tea & Coffeeware", "url": "https://www.snapdeal.com/search?keyword=Tea%20%26%20Coffeeware"}, {"label": "View All >", "term": "Home & Kitchen"}], [{"label": "Kitchen Appliances", "term": "Home & Kitchen"}, {"label": "Juicer Mixer Grinders", "term": "Mixer Grinder"}, {"label": "Water Purifiers", "term": "Water Purifier"}, {"label": "Gas Stoves & Hobs", "term": "Gas Stove"}, {"label": "Induction Cooktops", "url": "https://www.snapdeal.com/search?keyword=Induction%20Cooktops"}, {"label": "Kettles & Coffee Makers", "term": "Electric Kettle"}, {"label": "Choppers & Blenders", "url": "https://www.snapdeal.com/search?keyword=Choppers%20%26%20Blenders"}, {"label": "Sandwich Makers", "url": "https://www.snapdeal.com/search?keyword=Sandwich%20Makers"}, {"label": "Roti Makers", "url": "https://www.snapdeal.com/search?keyword=Roti%20Makers"}, {"label": "Electric Cookers", "url": "https://www.snapdeal.com/search?keyword=Electric%20Cookers"}, {"label": "View All >", "term": "Home & Kitchen"}]], [[{"label": "Home Furnishing", "term": "Home & Kitchen"}, {"label": "Bed Linen", "term": "Bed Sheet"}, {"label": "Bath Linen", "url": "https://www.snapdeal.com/search?keyword=Bath%20Linen"}, {"label": "Blankets & Quilts", "url": "https://www.snapdeal.com/search?keyword=Blankets%20%26%20Quilts"}, {"label": "Curtains & Accessories", "term": "Curtains"}, {"label": "Mattresses", "url": "https://www.snapdeal.com/search?keyword=Mattresses"}, {"label": "View All >", "term": "Home & Kitchen"}], [{"label": "Home Décor", "term": "Home & Kitchen"}, {"label": "Lighting Fixtures", "term": "Table Lamp"}, {"label": "Wall Decor", "url": "https://www.snapdeal.com/search?keyword=Wall%20Decor"}, {"label": "Lifestyle Decor", "url": "https://www.snapdeal.com/search?keyword=Lifestyle%20Decor"}, {"label": "Religion & Spirituality", "url": "https://www.snapdeal.com/search?keyword=Religion%20%26%20Spirituality"}, {"label": "LED Bulbs", "url": "https://www.snapdeal.com/products/led-bulbs?sort=plrty"}, {"label": "View All >", "term": "Home & Kitchen"}]], [[{"label": "Home Improvement", "url": "https://www.snapdeal.com/products/home-improvement"}, {"label": "Home Utility", "url": "https://www.snapdeal.com/search?keyword=Home%20Utility"}, {"label": "Cleaning Mops", "url": "https://www.snapdeal.com/search?keyword=Cleaning%20Mops"}, {"label": "Plants & Gardening", "url": "https://www.snapdeal.com/search?keyword=Plants%20%26%20Gardening"}, {"label": "Ironing Boards", "url": "https://www.snapdeal.com/search?keyword=Ironing%20Boards"}, {"label": "Home Cleaning", "url": "https://www.snapdeal.com/search?keyword=Home%20Cleaning"}, {"label": "Laundry Accessories", "url": "https://www.snapdeal.com/search?keyword=Laundry%20Accessories"}, {"label": "View All >", "url": "https://www.snapdeal.com/products/home-improvement"}], [{"label": "Tools & Hardware", "url": "https://www.snapdeal.com/products/kitchen-bathroom-fittings"}, {"label": "Power & Hand Tools", "url": "https://www.snapdeal.com/search?keyword=Power%20%26%20Hand%20Tools"}, {"label": "Bathroom Accessories", "url": "https://www.snapdeal.com/search?keyword=Bathroom%20Accessories"}, {"label": "Electrical", "url": "https://www.snapdeal.com/search?keyword=Electrical"}, {"label": "Taps & Showers", "url": "https://www.snapdeal.com/search?keyword=Taps%20%26%20Showers"}, {"label": "Safes Lock & Door Fitting", "url": "https://www.snapdeal.com/search?keyword=Safes%20Lock%20%26%20Door%20Fitting"}, {"label": "Sanitaryware", "url": "https://www.snapdeal.com/search?keyword=Sanitaryware"}, {"label": "View All >", "url": "https://www.snapdeal.com/products/kitchen-bathroom-fittings"}], [{"label": "Pet Supplies", "url": "https://www.snapdeal.com/products/home-kitchen-pet-supplies"}, {"label": "Dog Supplies", "url": "https://www.snapdeal.com/search?keyword=Dog%20Supplies"}, {"label": "Cat Supplies", "url": "https://www.snapdeal.com/search?keyword=Cat%20Supplies"}, {"label": "Fish & Aquatic Supplies", "url": "https://www.snapdeal.com/search?keyword=Fish%20%26%20Aquatic%20Supplies"}, {"label": "Bird Supplies", "url": "https://www.snapdeal.com/search?keyword=Bird%20Supplies"}, {"label": "View All >", "url": "https://www.snapdeal.com/products/home-kitchen-pet-supplies"}]]], [[[{"label": "Kids' Fashion", "term": "Kid's Fashion"}], [{"label": "Girls' Clothing", "term": "Kid's Clothing"}, {"label": "Girls Clothing Sets", "url": "https://www.snapdeal.com/search?keyword=Girls%20Clothing%20Sets"}, {"label": "Frocks & Dresses", "url": "https://www.snapdeal.com/search?keyword=Frocks%20%26%20Dresses"}, {"label": "T-Shirts, Tops & Shirts", "url": "https://www.snapdeal.com/search?keyword=T-Shirts%2C%20Tops%20%26%20Shirts"}, {"label": "Jumpsuits & Dungarees", "url": "https://www.snapdeal.com/search?keyword=Jumpsuits%20%26%20Dungarees"}, {"label": "Girls Sweatshirts", "url": "https://www.snapdeal.com/search?keyword=Girls%20Sweatshirts"}, {"label": "Girls Jackets", "url": "https://www.snapdeal.com/search?keyword=Girls%20Jackets"}, {"label": "Girls Jeans", "url": "https://www.snapdeal.com/search?keyword=Girls%20Jeans"}], [{"label": "Boys' Clothing", "term": "Kid's Clothing"}, {"label": "Boys Clothing Sets", "url": "https://www.snapdeal.com/search?keyword=Boys%20Clothing%20Sets"}, {"label": "Boys Tshirt & Polos", "url": "https://www.snapdeal.com/search?keyword=Boys%20Tshirt%20%26%20Polos"}, {"label": "Boys Shirt", "url": "https://www.snapdeal.com/search?keyword=Boys%20Shirt"}, {"label": "Boys Trackpant", "url": "https://www.snapdeal.com/search?keyword=Boys%20Trackpant"}, {"label": "Boys Jeans", "url": "https://www.snapdeal.com/search?keyword=Boys%20Jeans"}, {"label": "Boys Sweatshirts", "url": "https://www.snapdeal.com/search?keyword=Boys%20Sweatshirts"}], [{"label": "Baby Clothing", "term": "Kid's Clothing"}, {"label": "Baby Boys & Girls Sets", "url": "https://www.snapdeal.com/search?keyword=Baby%20Boys%20%26%20Girls%20Sets"}, {"label": "Baby T-Shirt, Tops&Shirts", "url": "https://www.snapdeal.com/search?keyword=Baby%20T-Shirt%2C%20Tops%26Shirts"}, {"label": "Baby Girl Frock, &Dresses", "url": "https://www.snapdeal.com/search?keyword=Baby%20Girl%20Frock%2C%20%26Dresses"}], [{"label": "Kids Accessories", "url": "https://www.snapdeal.com/search?keyword=Kids%20Accessories"}]], [[{"label": "Kids' Footwear", "url": "https://www.snapdeal.com/search?keyword=Kids%27%20Footwear"}, {"label": "Boys Footwear", "url": "https://www.snapdeal.com/search?keyword=Boys%20Footwear"}, {"label": "Girls Footwear", "url": "https://www.snapdeal.com/search?keyword=Girls%20Footwear"}, {"label": "Baby Footwear", "url": "https://www.snapdeal.com/search?keyword=Baby%20Footwear"}], [{"label": "Kids Eyewear", "url": "https://www.snapdeal.com/search?keyword=Kids%20Eyewear"}], [{"label": "Kids' Watches", "url": "https://www.snapdeal.com/search?keyword=Kids%27%20Watches"}]], [[{"label": "Baby Care", "url": "https://www.snapdeal.com/products/baby-care"}, {"label": "Baby Mosquito Nets", "url": "https://www.snapdeal.com/search?keyword=Baby%20Mosquito%20Nets"}, {"label": "Baby Blankets", "url": "https://www.snapdeal.com/search?keyword=Baby%20Blankets"}, {"label": "Baby Carriers", "url": "https://www.snapdeal.com/search?keyword=Baby%20Carriers"}, {"label": "Baby Strollers", "url": "https://www.snapdeal.com/search?keyword=Baby%20Strollers"}, {"label": "Walkers", "url": "https://www.snapdeal.com/search?keyword=Walkers"}, {"label": "Feeding & Nursing", "url": "https://www.snapdeal.com/search?keyword=Feeding%20%26%20Nursing"}], [{"label": "Lab Equipment", "url": "https://www.snapdeal.com/search?keyword=Lab%20Equipment"}], [{"label": "Stationery", "term": "Stationery"}, {"label": "Pens & Markers", "url": "https://www.snapdeal.com/products/stationery-pens-marker"}, {"label": "Pencil Boxes", "url": "https://www.snapdeal.com/search?keyword=Pencil%20Boxes"}, {"label": "Files & Folders", "url": "https://www.snapdeal.com/search?keyword=Files%20%26%20Folders"}, {"label": "Calculators", "url": "https://www.snapdeal.com/products/stationery-calculators"}, {"label": "Diaries & Planners", "url": "https://www.snapdeal.com/search?keyword=Diaries%20%26%20Planners"}, {"label": "Printing Papers", "url": "https://www.snapdeal.com/search?keyword=Printing%20Papers"}, {"label": "Notebooks", "url": "https://www.snapdeal.com/search?keyword=Notebooks"}, {"label": "Writing Pads", "url": "https://www.snapdeal.com/search?keyword=Writing%20Pads"}, {"label": "Photo Papers", "url": "https://www.snapdeal.com/search?keyword=Photo%20Papers"}, {"label": "Art & Craft Supplies", "url": "https://www.snapdeal.com/products/stationery-art-craft-supplies"}, {"label": "Card Holders", "url": "https://www.snapdeal.com/search?keyword=Card%20Holders"}, {"label": "Staplers", "url": "https://www.snapdeal.com/search?keyword=Staplers"}]]], [[[{"label": "Beauty", "term": "Makeup"}, {"label": "Face", "url": "https://www.snapdeal.com/search?keyword=Face"}, {"label": "Eyes", "url": "https://www.snapdeal.com/search?keyword=Eyes"}, {"label": "Lips", "url": "https://www.snapdeal.com/search?keyword=Lips"}, {"label": "Nails", "url": "https://www.snapdeal.com/search?keyword=Nails"}, {"label": "Makeup Palettes", "url": "https://www.snapdeal.com/search?keyword=Makeup%20Palettes"}, {"label": "Brushes & Applicators", "url": "https://www.snapdeal.com/search?keyword=Brushes%20%26%20Applicators"}], [{"label": "Personal Care & Grooming", "term": "Beauty & Health"}, {"label": "Skin Care", "url": "https://www.snapdeal.com/search?keyword=Skin%20Care"}, {"label": "Hair Care", "url": "https://www.snapdeal.com/products/perfumes-beauty-hair-care"}, {"label": "Bath & Shower", "url": "https://www.snapdeal.com/search?keyword=Bath%20%26%20Shower"}, {"label": "Oral Care", "url": "https://www.snapdeal.com/search?keyword=Oral%20Care"}, {"label": "Men's Grooming", "url": "https://www.snapdeal.com/products/perfumes-beauty-mens-grooming"}, {"label": "Feminine Hygiene", "url": "https://www.snapdeal.com/search?keyword=Feminine%20Hygiene"}, {"label": "Waxing & Hair Removal", "url": "https://www.snapdeal.com/search?keyword=Waxing%20%26%20Hair%20Removal"}, {"label": "Fragrances", "url": "https://www.snapdeal.com/products/fragrances-men"}]], [[{"label": "Food and Gourmet", "url": "https://www.snapdeal.com/search?keyword=Food%20and%20Gourmet"}, {"label": "Tea, Coffee & Beverages", "url": "https://www.snapdeal.com/products/food-tea-coffee-beverages"}, {"label": "Noodles, Soups & Pastas", "url": "https://www.snapdeal.com/products/food-noodles-soups-pasta"}, {"label": "Biscuits", "url": "https://www.snapdeal.com/search?keyword=Biscuits"}, {"label": "Breakfast Foods", "url": "https://www.snapdeal.com/search?keyword=Breakfast%20Foods"}, {"label": "Ready To Cook & Eat", "url": "https://www.snapdeal.com/search?keyword=Ready%20To%20Cook%20%26%20Eat"}, {"label": "Sauces & Dressings", "url": "https://www.snapdeal.com/search?keyword=Sauces%20%26%20Dressings"}, {"label": "Baking Essentials", "url": "https://www.snapdeal.com/search?keyword=Baking%20Essentials"}, {"label": "Chocolates & Candies", "url": "https://www.snapdeal.com/search?keyword=Chocolates%20%26%20Candies"}, {"label": "Staples, Oils & Spices", "url": "https://www.snapdeal.com/search?keyword=Staples%2C%20Oils%20%26%20Spices"}, {"label": "Dry Fruits & Gifts Boxes", "url": "https://www.snapdeal.com/search?keyword=Dry%20Fruits%20%26%20Gifts%20Boxes"}], [{"label": "Nutrition & Supplements", "url": "https://www.snapdeal.com/products/dietary-supplements"}, {"label": "Proteins", "url": "https://www.snapdeal.com/search?keyword=Proteins"}, {"label": "Vitamins & Minerals", "url": "https://www.snapdeal.com/products/health-supplements"}, {"label": "Health Drinks", "url": "https://www.snapdeal.com/search?keyword=Health%20Drinks"}, {"label": "Meal Replacements", "url": "https://www.snapdeal.com/search?keyword=Meal%20Replacements"}, {"label": "Weight Gainers", "url": "https://www.snapdeal.com/search?keyword=Weight%20Gainers"}, {"label": "Workout Supplements", "url": "https://www.snapdeal.com/search?keyword=Workout%20Supplements"}, {"label": "Muscle Support", "url": "https://www.snapdeal.com/search?keyword=Muscle%20Support"}]], [[{"label": "Health Monitoring Devices", "url": "https://www.snapdeal.com/search?keyword=Health%20Monitoring%20Devices"}, {"label": "BP Monitors", "url": "https://www.snapdeal.com/search?keyword=BP%20Monitors"}, {"label": "Diabetic Care", "url": "https://www.snapdeal.com/search?keyword=Diabetic%20Care"}, {"label": "Weighing Scales", "url": "https://www.snapdeal.com/search?keyword=Weighing%20Scales"}, {"label": "Body Fat Analysers", "url": "https://www.snapdeal.com/search?keyword=Body%20Fat%20Analysers"}, {"label": "Respiratory & Heart Care", "url": "https://www.snapdeal.com/search?keyword=Respiratory%20%26%20Heart%20Care"}, {"label": "Thermometers", "url": "https://www.snapdeal.com/search?keyword=Thermometers"}], [{"label": "General Wellness", "url": "https://www.snapdeal.com/search?keyword=General%20Wellness"}, {"label": "Massagers & Pain Relief", "url": "https://www.snapdeal.com/products/health-massagers-pain-relief"}, {"label": "Mobility Rehabilitation", "url": "https://www.snapdeal.com/search?keyword=Mobility%20Rehabilitation"}, {"label": "First Aid", "url": "https://www.snapdeal.com/search?keyword=First%20Aid"}], [{"label": "Baby Care", "url": "https://www.snapdeal.com/products/baby-care"}, {"label": "Diapers & Potty Training", "term": "Diapers & Potty Training"}, {"label": "Bath, Skin & Health Care", "url": "https://www.snapdeal.com/search?keyword=Bath%2C%20Skin%20%26%20Health%20Care"}, {"label": "Baby Food", "url": "https://www.snapdeal.com/search?keyword=Baby%20Food"}], [{"label": "Household Essentials", "url": "https://www.snapdeal.com/products/household-essentials"}, {"label": "Detergents & Fabric Care", "url": "https://www.snapdeal.com/products/household-essentials-detergents-fabric-care"}, {"label": "House & Kitchen Cleaners", "term": "House & Kitchen Cleaners"}, {"label": "Repellents", "url": "https://www.snapdeal.com/products/household-essentials-repellents"}, {"label": "Air Fresheners", "url": "https://www.snapdeal.com/search?keyword=Air%20Fresheners"}]]], [[[{"label": "Automotive Accessories", "term": "Automotives"}], [{"label": "Car & Vehicle Electronics", "url": "https://www.snapdeal.com/search?keyword=Car%20%26%20Vehicle%20Electronics"}, {"label": "Bluetooth Devices", "url": "https://www.snapdeal.com/products/mobiles-bluetooth"}, {"label": "Car GPS Navigation", "url": "https://www.snapdeal.com/search?keyword=Car%20GPS%20Navigation"}, {"label": "View All >", "url": "https://www.snapdeal.com/search?keyword=Car%20%26%20Vehicle%20Electronics"}], [{"label": "Car Accessories", "term": "Car Accessories"}, {"label": "Car Body Covers", "url": "https://www.snapdeal.com/products/automotive-car-interior/filters/Type_s~Car%20Body%20Covers"}, {"label": "Car Mobile Chargers", "url": "https://www.snapdeal.com/products/automotive-car-interior/filters/Type_s~Car%20Chargers?sort=plrty"}, {"label": "Car Mobile Holders", "term": "Car Mobile Holders"}]], [[{"label": "Car Fresheners", "term": "Car Freshners"}], [{"label": "Air Purifiers & Ionizers", "url": "https://www.snapdeal.com/search?keyword=Air%20Purifiers%20%26%20Ionizers"}], [{"label": "Biker Gear & Accessories", "url": "https://www.snapdeal.com/products/automotive-bike-accessories"}, {"label": "Bike Body Covers", "url": "https://www.snapdeal.com/search?keyword=Bike%20Body%20Covers"}, {"label": "Biker Protective Gear", "url": "https://www.snapdeal.com/products/biker-protective-gear"}], [{"label": "Biker Raincoats", "url": "https://www.snapdeal.com/search?keyword=Biker%20Raincoats"}]], [[{"label": "Helmets & Accessories", "url": "https://www.snapdeal.com/products/automotive-helmets"}, {"label": "Helmet Accessories", "url": "https://www.snapdeal.com/search?keyword=Helmet%20Accessories"}], [{"label": "Parts & Spares", "url": "https://www.snapdeal.com/products/automotive-car-parts"}, {"label": "Filters", "url": "https://www.snapdeal.com/search?keyword=Filters"}, {"label": "Lighting", "url": "https://www.snapdeal.com/search?keyword=Lighting"}, {"label": "External Parts", "url": "https://www.snapdeal.com/search?keyword=External%20Parts"}]]], [[[{"label": "Mobile Cases & Covers", "term": "Mobile Covers"}, {"label": "Printed Back Covers", "url": "https://www.snapdeal.com/products/mobiles-printed-back-covers"}, {"label": "Plain Back Covers", "url": "https://www.snapdeal.com/search?keyword=Plain%20Back%20Covers"}, {"label": "Flip Covers", "url": "https://www.snapdeal.com/search?keyword=Flip%20Covers"}, {"label": "Screen Guards", "url": "https://www.snapdeal.com/products/mobiles-screen-guards"}, {"label": "View All >", "term": "Mobile Covers"}]], [[{"label": "Mobile Accessories", "term": "Mobile Accessories"}, {"label": "Cables & Chargers", "url": "https://www.snapdeal.com/products/mobiles-cables-chargers"}, {"label": "Power Banks", "url": "https://www.snapdeal.com/search?keyword=Power%20Banks"}, {"label": "Selfie Sticks", "url": "https://www.snapdeal.com/search?keyword=Selfie%20Sticks"}, {"label": "Mobile Enhancements", "url": "https://www.snapdeal.com/search?keyword=Mobile%20Enhancements"}, {"label": "Memory Cards", "url": "https://www.snapdeal.com/search?keyword=Memory%20Cards"}, {"label": "View All >", "term": "Mobile Accessories"}]]], [[[{"label": "Speakers", "term": "Bluetooth Speakers"}, {"label": "Home Audio Systems", "url": "https://www.snapdeal.com/search?keyword=Home%20Audio%20Systems"}, {"label": "Bluetooth Speakers", "term": "Bluetooth Speakers"}, {"label": "2.0 Speakers", "url": "https://www.snapdeal.com/search?keyword=2.0%20Speakers"}], [{"label": "Headphone & Earphones", "term": "Headphones"}, {"label": "Bluetooth Headphone", "term": "Headphones"}, {"label": "Earphones", "term": "Earphone"}, {"label": "True Wireless Earbuds", "url": "https://www.snapdeal.com/search?keyword=True%20Wireless%20Earbuds"}], [{"label": "Audio & Video", "url": "https://www.snapdeal.com/search?keyword=Audio%20%26%20Video"}, {"label": "Projectors", "url": "https://www.snapdeal.com/search?keyword=Projectors"}, {"label": "Audio & Video Accessories", "url": "https://www.snapdeal.com/search?keyword=Audio%20%26%20Video%20Accessories"}]], [[{"label": "All Large Appliances", "url": "https://www.snapdeal.com/search?keyword=All%20Large%20Appliances"}, {"label": "Geysers", "url": "https://www.snapdeal.com/search?keyword=Geysers"}, {"label": "Immersion Rods", "url": "https://www.snapdeal.com/search?keyword=Immersion%20Rods"}, {"label": "Room Heaters", "url": "https://www.snapdeal.com/search?keyword=Room%20Heaters"}], [{"label": "Fans", "url": "https://www.snapdeal.com/search?keyword=Fans"}, {"label": "Ceiling Fans", "url": "https://www.snapdeal.com/search?keyword=Ceiling%20Fans"}, {"label": "Table Fans", "url": "https://www.snapdeal.com/search?keyword=Table%20Fans"}, {"label": "Exhaust Fans", "url": "https://www.snapdeal.com/search?keyword=Exhaust%20Fans"}]], [[{"label": "Home Appliances", "url": "https://www.snapdeal.com/products/appliances-home"}, {"label": "Microwaves & OTG", "url": "https://www.snapdeal.com/search?keyword=Microwaves%20%26%20OTG"}, {"label": "Air Purifiers", "url": "https://www.snapdeal.com/search?keyword=Air%20Purifiers"}, {"label": "Vacuum Cleaners", "url": "https://www.snapdeal.com/search?keyword=Vacuum%20Cleaners"}, {"label": "Irons", "url": "https://www.snapdeal.com/search?keyword=Irons"}, {"label": "Landline Phones", "url": "https://www.snapdeal.com/search?keyword=Landline%20Phones"}, {"label": "Home Security Systems", "url": "https://www.snapdeal.com/search?keyword=Home%20Security%20Systems"}, {"label": "Sewing Machines", "url": "https://www.snapdeal.com/search?keyword=Sewing%20Machines"}], [{"label": "Grooming Appliances", "url": "https://www.snapdeal.com/search?keyword=Grooming%20Appliances"}, {"label": "Trimmers", "term": "Trimmer"}, {"label": "Shavers", "url": "https://www.snapdeal.com/search?keyword=Shavers"}, {"label": "Hair Dryers", "term": "Hair Dryer"}, {"label": "Hair Straighteners", "term": "Hair Straightner"}, {"label": "Hair Curlers & More", "url": "https://www.snapdeal.com/search?keyword=Hair%20Curlers%20%26%20More"}]]], [[[{"label": "Sports & Fitness", "term": "Sports & Fitness"}], [{"label": "Get Fit At Home", "url": "https://www.snapdeal.com/search?keyword=Get%20Fit%20At%20Home"}, {"label": "Home Gym", "url": "https://www.snapdeal.com/search?keyword=Home%20Gym"}, {"label": "Dumbbells", "url": "https://www.snapdeal.com/search?keyword=Dumbbells"}, {"label": "Abdominal Exercisers", "url": "https://www.snapdeal.com/search?keyword=Abdominal%20Exercisers"}, {"label": "Exercise Bikes", "url": "https://www.snapdeal.com/search?keyword=Exercise%20Bikes"}, {"label": "Yoga Mats", "url": "https://www.snapdeal.com/search?keyword=Yoga%20Mats"}, {"label": "Exercise Benches", "url": "https://www.snapdeal.com/search?keyword=Exercise%20Benches"}, {"label": "Weighing Scales", "url": "https://www.snapdeal.com/search?keyword=Weighing%20Scales"}, {"label": "View All >", "url": "https://www.snapdeal.com/search?keyword=Get%20Fit%20At%20Home"}], [{"label": "Get Ready For Gym", "url": "https://www.snapdeal.com/search?keyword=Get%20Ready%20For%20Gym"}, {"label": "Sports Footwear", "term": "Sports Shoes"}, {"label": "Sippers", "url": "https://www.snapdeal.com/search?keyword=Sippers"}, {"label": "Gym Gloves", "url": "https://www.snapdeal.com/search?keyword=Gym%20Gloves"}, {"label": "Sports Nutrition", "url": "https://www.snapdeal.com/search?keyword=Sports%20Nutrition"}, {"label": "Gym Bags", "url": "https://www.snapdeal.com/products/bags-gym"}]], [[{"label": "Sports", "term": "Sports & Fitness"}, {"label": "Running", "url": "https://www.snapdeal.com/search?keyword=Running"}, {"label": "Cricket", "term": "Cricket"}, {"label": "Bicycle Accessories", "url": "https://www.snapdeal.com/search?keyword=Bicycle%20Accessories"}, {"label": "Badminton", "term": "Badminton"}, {"label": "Football", "url": "https://www.snapdeal.com/search?keyword=Football"}, {"label": "Basketball", "url": "https://www.snapdeal.com/search?keyword=Basketball"}, {"label": "Skating", "url": "https://www.snapdeal.com/search?keyword=Skating"}, {"label": "View All >", "term": "Sports & Fitness"}]], [[{"label": "Hiking & Outdoor", "url": "https://www.snapdeal.com/search?keyword=Hiking%20%26%20Outdoor"}, {"label": "Backpacks", "term": "Backpacks"}, {"label": "Hiking Bags", "url": "https://www.snapdeal.com/products/bags-hiking-rucksacks"}, {"label": "Luggage & Suitcases", "url": "https://www.snapdeal.com/search?keyword=Luggage%20%26%20Suitcases"}, {"label": "Travel Accessories", "url": "https://www.snapdeal.com/search?keyword=Travel%20Accessories"}, {"label": "View All >", "url": "https://www.snapdeal.com/search?keyword=Hiking%20%26%20Outdoor"}]]], [[[{"label": "Printer Inks & Toners", "url": "https://www.snapdeal.com/search?keyword=Printer%20Inks%20%26%20Toners"}], [{"label": "Storage", "url": "https://www.snapdeal.com/search?keyword=Storage"}, {"label": "Pen Drives", "url": "https://www.snapdeal.com/search?keyword=Pen%20Drives"}], [{"label": "Networking Devices", "url": "https://www.snapdeal.com/search?keyword=Networking%20Devices"}]], [[{"label": "Computer Accessories", "term": "Computers & Gaming"}, {"label": "Keyboards", "term": "Computer Keyboard"}, {"label": "Mouse", "term": "Computer Mouse"}, {"label": "Laptop Skins", "url": "https://www.snapdeal.com/search?keyword=Laptop%20Skins"}, {"label": "Cooling Pads", "url": "https://www.snapdeal.com/search?keyword=Cooling%20Pads"}, {"label": "Extension Cords", "url": "https://www.snapdeal.com/search?keyword=Extension%20Cords"}, {"label": "View All >", "term": "Computers & Gaming"}]], [[{"label": "Software", "url": "https://www.snapdeal.com/search?keyword=Software"}, {"label": "Antivirus", "url": "https://www.snapdeal.com/search?keyword=Antivirus"}, {"label": "View All >", "url": "https://www.snapdeal.com/search?keyword=Software"}]]], [[[{"label": "View All Books", "term": "Books"}], [{"label": "Top Exams", "term": "Competitive Exams"}, {"label": "GATE", "url": "https://www.snapdeal.com/search?keyword=GATE"}, {"label": "IIT JEE", "url": "https://www.snapdeal.com/search?keyword=IIT%20JEE"}, {"label": "NEET", "url": "https://www.snapdeal.com/search?keyword=NEET"}, {"label": "BANK PO", "url": "https://www.snapdeal.com/search?keyword=BANK%20PO"}, {"label": "UGC Net", "url": "https://www.snapdeal.com/search?keyword=UGC%20Net"}, {"label": "UPSC", "url": "https://www.snapdeal.com/search?keyword=UPSC"}]], [[{"label": "Browse by genre", "term": "Books"}, {"label": "School Texts", "url": "https://www.snapdeal.com/search?keyword=School%20Texts"}, {"label": "Competitive Exams", "term": "Competitive Exams"}, {"label": "Children & Young Adults", "term": "Children & Young Adults"}, {"label": "Non-Fiction", "url": "https://www.snapdeal.com/search?keyword=Non-Fiction"}, {"label": "Academic & Professional", "url": "https://www.snapdeal.com/search?keyword=Academic%20%26%20Professional"}, {"label": "Literature & Fiction", "term": "Literature & Fiction"}, {"label": "Self Help", "url": "https://www.snapdeal.com/search?keyword=Self%20Help"}, {"label": "Reference", "term": "Reference"}]], [[{"label": "Online Education", "url": "https://www.snapdeal.com/search?keyword=Online%20Education"}, {"label": "School Learning Online", "url": "https://www.snapdeal.com/search?keyword=School%20Learning%20Online"}, {"label": "Online Test Preparation", "url": "https://www.snapdeal.com/search?keyword=Online%20Test%20Preparation"}]]], [[[{"label": "Arts & Crafts", "term": "Hobbies"}, {"label": "Arts & Crafts", "term": "Hobbies"}]], [[{"label": "Collectible", "url": "https://www.snapdeal.com/search?keyword=Collectible"}, {"label": "Postcards & Stamps", "url": "https://www.snapdeal.com/search?keyword=Postcards%20%26%20Stamps"}, {"label": "Coin Album", "url": "https://www.snapdeal.com/search?keyword=Coin%20Album"}]]]]
+const pop=el('pop'),departmentBar=el('departments')
+const menuTriggers=Array.from(departmentBar.children)
+function hideMenu(){
+ pop.hidden=true
+ menuTriggers.forEach(b=>b.setAttribute('aria-expanded','false'))
 }
-document.querySelector('header').onmouseleave=()=>el('pop').hidden=true
-el('topnav').onmouseenter=()=>el('pop').hidden=true
+function showMenu(trigger){
+ const index=menuTriggers.indexOf(trigger)
+ const columns=menuContent[index]
+ hideMenu()
+ trigger.setAttribute('aria-expanded','true')
+ pop.className='departmentMenu'
+ pop.replaceChildren()
+ pop.style.setProperty('--columns',columns.length)
+ for(const groups of columns){
+ const col=document.createElement('div')
+ for(const group of groups){
+ const section=document.createElement('div')
+ for(const [i,entry] of group.entries()){
+ const a=document.createElement('a')
+ a.textContent=entry.label
+ a.className=i===0?'groupTitle':entry.label==='View All >'?'allLink':'itemLink'
+ if(entry.term)a.href=listingURL(entry.term)
+ else{
+ a.href=entry.url
+ a.rel='noopener noreferrer';a.target='_blank'
+ a.title='Open on Snapdeal in a new tab'
+ a.setAttribute('aria-label',entry.label+' (opens on Snapdeal)')
+ }
+ section.append(a)
+ }
+ col.append(section)
+ }
+ pop.append(col)
+ }
+ pop.hidden=false;pop.scrollTop=0
+ const box=trigger.getBoundingClientRect()
+ pop.style.left=Math.max(0,Math.min(box.left-departmentBar.parentElement.getBoundingClientRect().left,departmentBar.offsetLeft+departmentBar.clientWidth-pop.offsetWidth))+'px'
+}
+menuTriggers.forEach((b,index)=>{
+ b.setAttribute('aria-controls','pop')
+ b.setAttribute('aria-expanded','false')
+ b.onmouseenter=()=>showMenu(b)
+ b.onkeydown=e=>{
+ if(e.key==='ArrowDown'){e.preventDefault();showMenu(b);pop.querySelector('a')?.focus()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+ e.preventDefault();const next=menuTriggers[(index+(e.key==='ArrowRight'?1:-1)+menuTriggers.length)%menuTriggers.length]
+ next.focus();showMenu(next)
+ }
+ }
+})
+document.querySelector('header').onmouseleave=hideMenu
+el('topnav').onmouseenter=hideMenu
+departmentBar.addEventListener('scroll',hideMenu)
+window.addEventListener('resize',hideMenu)
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!pop.hidden){
+ const active=menuTriggers.find(b=>b.getAttribute('aria-expanded')==='true')
+ hideMenu();active?.focus()
+ }
+})
+pop.addEventListener('focusout',e=>{if(e.relatedTarget&&!pop.contains(e.relatedTarget))hideMenu()})
+pop.addEventListener('click',e=>{if(e.target.closest('a'))hideMenu()})
+
 el('account').onclick=()=>el('userbox').hidden=!el('userbox').hidden
 document.addEventListener('click',e=>{
  if(!e.target.closest('#account'))el('userbox').hidden=true
@@ -99,7 +157,7 @@ function change(i){
  el('dots').innerHTML=slides.map((n,j)=>'<button aria-label="'+n+'" class="'+(j===slide?'active':'')+'"></button>').join('')
  Array.from(el('dots').children).forEach((b,j)=>b.onclick=()=>change(j))
 }
-change(0)
+change(6)
 setInterval(()=>{if(!el('homepart').hidden&&!el('hero').matches(':hover,:focus-within'))change(slide+1)},6000)
 document.querySelector('#hero .prev').onclick=()=>change(slide-1)
 document.querySelector('#hero .next').onclick=()=>change(slide+1)
@@ -292,6 +350,7 @@ document.addEventListener('submit',e=>{
 })
 el('trending').innerHTML='↗ Trending searches: '+buttons(['Electric Kettle','Casual Shoes for Men','Kurti','Sports Shoes','Sarees','T Shirts for Men','Wall Clock','Headphones'])
 el('hamburger').onclick=()=>{
+ el('pop').className='';el('pop').style.left=''
  el('pop').innerHTML=buttons(departments)
  el('pop').hidden=!el('pop').hidden
 }
@@ -5271,6 +5330,926 @@ const routes=[
   "path": "/product/bolinzer-grey-mens-lifestyle-shoes/679576634756",
   "name": "product",
   "id": 908
+ },
+ {
+  "path": "/products/men-apparel-trousers",
+  "name": "category",
+  "term": "Trousers & Chinos"
+ },
+ {
+  "path": "/product/micotti-slim-flat-mens-trouser/656308993403",
+  "name": "product",
+  "id": 909
+ },
+ {
+  "path": "/product/ftx-loose-mens-formal-trouser/5188147457789013889",
+  "name": "product",
+  "id": 910
+ },
+ {
+  "path": "/product/civira-style-regular-mens-formal/638372026280",
+  "name": "product",
+  "id": 911
+ },
+ {
+  "path": "/product/ftx-loose-pleated-mens-formal/5188147406077157032",
+  "name": "product",
+  "id": 912
+ },
+ {
+  "path": "/product/zaara-fashion-regular-mens-formal/668534515881",
+  "name": "product",
+  "id": 913
+ },
+ {
+  "path": "/product/civira-style-slim-mens-formal/632033647339",
+  "name": "product",
+  "id": 914
+ },
+ {
+  "path": "/products/men-apparel-outerwear-jackets",
+  "name": "category",
+  "term": "Jacket for Men"
+ },
+ {
+  "path": "/product/cat-bunny-polyester-mens-quilted/8070451197169135435",
+  "name": "product",
+  "id": 915
+ },
+ {
+  "path": "/product/christy-world-polyester-mens-casual/5188147416818464222",
+  "name": "product",
+  "id": 916
+ },
+ {
+  "path": "/product/azf-nylon-mens-windcheater-jacket/618770867849",
+  "name": "product",
+  "id": 917
+ },
+ {
+  "path": "/product/yellow-tree-polyester-mens-casual/671241254259",
+  "name": "product",
+  "id": 918
+ },
+ {
+  "path": "/product/christy-world-nylon-mens-casual/8646911930633632900",
+  "name": "product",
+  "id": 919
+ },
+ {
+  "path": "/product/hemlock-polyester-mens-puffer-jacket/6341068961053581195",
+  "name": "product",
+  "id": 920
+ },
+ {
+  "path": "/products/men-apparel-sweaters",
+  "name": "category",
+  "term": "Sweater for Men"
+ },
+ {
+  "path": "/product/kilvested-woollen-blend-vneck-mens/6917529706807563803",
+  "name": "product",
+  "id": 921
+ },
+ {
+  "path": "/product/azizan-cotton-blend-high-neck/675877593840",
+  "name": "product",
+  "id": 922
+ },
+ {
+  "path": "/product/kilvested-woollen-blend-vneck-mens/5188147449897293339",
+  "name": "product",
+  "id": 923
+ },
+ {
+  "path": "/product/hell-bound-woollen-blend-vneck/6917529671531550917",
+  "name": "product",
+  "id": 924
+ },
+ {
+  "path": "/product/olene-woollen-blend-high-neck/6917529693400213795",
+  "name": "product",
+  "id": 925
+ },
+ {
+  "path": "/product/hell-bound-woollen-blend-vneck/5764608166924703941",
+  "name": "product",
+  "id": 926
+ },
+ {
+  "path": "/products/men-apparel-tracksuits",
+  "name": "category",
+  "term": "Tracksuit for Men"
+ },
+ {
+  "path": "/product/forbro-black-cotton-blend-regular/663527128880",
+  "name": "product",
+  "id": 927
+ },
+ {
+  "path": "/product/vcanee-black-cotton-blend-regular/653488760730",
+  "name": "product",
+  "id": 928
+ },
+ {
+  "path": "/product/yuvraah-white-cotton-blend-regular/5764608161934014306",
+  "name": "product",
+  "id": 929
+ },
+ {
+  "path": "/product/vcanee-black-cotton-blend-regular/659170283865",
+  "name": "product",
+  "id": 930
+ },
+ {
+  "path": "/product/nb-nicky-boy-multicolor-6/7205760043307498454",
+  "name": "product",
+  "id": 931
+ },
+ {
+  "path": "/product/yuuki-mens-nsl-stripe-ts/629809993358",
+  "name": "product",
+  "id": 932
+ },
+ {
+  "path": "/products/mens-footwear-loafers",
+  "name": "category",
+  "term": "Loafers for Men"
+ },
+ {
+  "path": "/product/zxyzo-black-loafers/658106420480",
+  "name": "product",
+  "id": 933
+ },
+ {
+  "path": "/product/prolific-black-loafers/668339596195",
+  "name": "product",
+  "id": 934
+ },
+ {
+  "path": "/product/sir-corbett-tan-mens-horsebit/683043754792",
+  "name": "product",
+  "id": 935
+ },
+ {
+  "path": "/product/ryko-grey-mens-outdoor-shoes/684411713175",
+  "name": "product",
+  "id": 936
+ },
+ {
+  "path": "/product/john-karsun-blue-mens-slip/639636145942",
+  "name": "product",
+  "id": 937
+ },
+ {
+  "path": "/product/hotspot-beige-mens-slip-on/674083394941",
+  "name": "product",
+  "id": 938
+ },
+ {
+  "path": "/products/mens-footwear-slippers-floaters",
+  "name": "category",
+  "term": "Slippers for Men"
+ },
+ {
+  "path": "/product/lyvi-lwsod-multi-color-mens/657240215929",
+  "name": "product",
+  "id": 939
+ },
+ {
+  "path": "/product/campus-navy-mens-daily-slipper/5764608148588195915",
+  "name": "product",
+  "id": 940
+ },
+ {
+  "path": "/product/calibrel-zxt333-brown-mens-slide/636252295442",
+  "name": "product",
+  "id": 941
+ },
+ {
+  "path": "/product/campus-light-grey-mens-slide/8070451164066736401",
+  "name": "product",
+  "id": 942
+ },
+ {
+  "path": "/product/asian-safari14cmousbeig-brown-mens-thong/6917529706559363334",
+  "name": "product",
+  "id": 943
+ },
+ {
+  "path": "/product/lyvi-multi-color-thong-flip/627458686857",
+  "name": "product",
+  "id": 944
+ },
+ {
+  "path": "/products/mens-footwear-sandals",
+  "name": "category",
+  "term": "Sandals for Men"
+ },
+ {
+  "path": "/product/campus-black-mens-sandals/6917529680089791652",
+  "name": "product",
+  "id": 945
+ },
+ {
+  "path": "/product/clymb-blue-mens-floater-sandals/641129191733",
+  "name": "product",
+  "id": 946
+ },
+ {
+  "path": "/product/campus-navy-synthetic-floater-sandals/8070451167968356392",
+  "name": "product",
+  "id": 947
+ },
+ {
+  "path": "/product/ajanta-brown-mens-floater-sandals/671509532366",
+  "name": "product",
+  "id": 948
+ },
+ {
+  "path": "/product/fashion-victim-leather-sandals-beige/638758546885",
+  "name": "product",
+  "id": 949
+ },
+ {
+  "path": "/product/karrashoe-brown-mens/657798187601",
+  "name": "product",
+  "id": 950
+ },
+ {
+  "path": "/products/mens-footwear-formal-shoes",
+  "name": "category",
+  "term": "Formal Shoes for Men"
+ },
+ {
+  "path": "/product/tr-brown-mens-derby-formal/662624401433",
+  "name": "product",
+  "id": 951
+ },
+ {
+  "path": "/product/lofgreen-black-mens-derby-formal/644622635423",
+  "name": "product",
+  "id": 952
+ },
+ {
+  "path": "/product/tr-black-mens-derby-formal/620249930289",
+  "name": "product",
+  "id": 953
+ },
+ {
+  "path": "/product/rising-wolf-green-mens-slip/6917529652062196351",
+  "name": "product",
+  "id": 954
+ },
+ {
+  "path": "/product/bata-black-mens-derby-formal/650380084545",
+  "name": "product",
+  "id": 955
+ },
+ {
+  "path": "/product/bee-u-nik-black-mens/663821850414",
+  "name": "product",
+  "id": 956
+ },
+ {
+  "path": "/products/lifestyle-wallets",
+  "name": "category",
+  "term": "Wallets"
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/675861068081",
+  "name": "product",
+  "id": 957
+ },
+ {
+  "path": "/product/viya-lifestyle-women-silk-blend/639022560193",
+  "name": "product",
+  "id": 958
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/668060602908",
+  "name": "product",
+  "id": 959
+ },
+ {
+  "path": "/product/viya-lifestyle-women-silk-blend/625219056052",
+  "name": "product",
+  "id": 960
+ },
+ {
+  "path": "/product/viya-lifestyle-women-viscose-embroidered/668567445088",
+  "name": "product",
+  "id": 961
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/8070451204303613187",
+  "name": "product",
+  "id": 962
+ },
+ {
+  "path": "/products/lifestyle-belts",
+  "name": "category",
+  "term": "Belts"
+ },
+ {
+  "path": "/product/mandev-black-nylon-mens-belts/639059077605",
+  "name": "product",
+  "id": 963
+ },
+ {
+  "path": "/product/loopa-black-leather-mens-formal/634014569693",
+  "name": "product",
+  "id": 964
+ },
+ {
+  "path": "/product/lyvi-black-faux-leather-mens/684251613174",
+  "name": "product",
+  "id": 965
+ },
+ {
+  "path": "/product/kgf-black-leather-mens-casual/652467818117",
+  "name": "product",
+  "id": 966
+ },
+ {
+  "path": "/product/lyvi-black-100-leather-mens/658297982508",
+  "name": "product",
+  "id": 967
+ },
+ {
+  "path": "/product/zacharias-brown-canvas-mens-casual/645346615693",
+  "name": "product",
+  "id": 968
+ },
+ {
+  "path": "/products/lifestyle-laptop-bags",
+  "name": "category",
+  "term": "Laptop Bags"
+ },
+ {
+  "path": "/product/leather-world-laptop-messenger-bag/652765851020",
+  "name": "product",
+  "id": 969
+ },
+ {
+  "path": "/product/lorem-grey-faux-leather-folio/633563389543",
+  "name": "product",
+  "id": 970
+ },
+ {
+  "path": "/product/fipple-35-ltrs-bronze-laptop/646855815230",
+  "name": "product",
+  "id": 971
+ },
+ {
+  "path": "/product/leather-world-up-to-17/683474123090",
+  "name": "product",
+  "id": 972
+ },
+ {
+  "path": "/product/raylan-brown-leather-office-bag/660599537065",
+  "name": "product",
+  "id": 973
+ },
+ {
+  "path": "/product/omron-bags-25-ltrs-black/622878547959",
+  "name": "product",
+  "id": 974
+ },
+ {
+  "path": "/products/womens-footwear-heeled-slipon-pump",
+  "name": "category",
+  "term": "Heels for Women"
+ },
+ {
+  "path": "/product/gg360-black-womens-sandal-heels/684189397725",
+  "name": "product",
+  "id": 975
+ },
+ {
+  "path": "/product/stylestry-black-womens-sandal-heels/6917529659369363922",
+  "name": "product",
+  "id": 976
+ },
+ {
+  "path": "/product/shoetopia-gold-womens-mules-heels/6917529703569663671",
+  "name": "product",
+  "id": 977
+ },
+ {
+  "path": "/product/gg360-maroon-womens-sandal-heels/658111634837",
+  "name": "product",
+  "id": 978
+ },
+ {
+  "path": "/products/curtains",
+  "name": "category",
+  "term": "Curtains"
+ },
+ {
+  "path": "/product/tanishka-pink-plain-polyester-door/623683232580",
+  "name": "product",
+  "id": 979
+ },
+ {
+  "path": "/product/sai-arpan-solid-transparent-eyelet/659272479079",
+  "name": "product",
+  "id": 980
+ },
+ {
+  "path": "/product/phyto-home-set-of-2/622629661497",
+  "name": "product",
+  "id": 981
+ },
+ {
+  "path": "/product/sai-arpan-abstract-blackout-eyelet/631277046054",
+  "name": "product",
+  "id": 982
+ },
+ {
+  "path": "/product/tramb-abstract-room-darkening-eyelet/648474087058",
+  "name": "product",
+  "id": 983
+ },
+ {
+  "path": "/product/phyto-home-set-of-2/664825385769",
+  "name": "product",
+  "id": 984
+ },
+ {
+  "path": "/products/appliances-gas-stoves-hobs",
+  "name": "category",
+  "term": "Gas Stove"
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/646906754082",
+  "name": "product",
+  "id": 985
+ },
+ {
+  "path": "/product/kitchen-cleaner-spray-oil-grease/639705884086",
+  "name": "product",
+  "id": 986
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/622196805916",
+  "name": "product",
+  "id": 987
+ },
+ {
+  "path": "/product/multipurpose-cleaning-powder-for-kitchen/629746488987",
+  "name": "product",
+  "id": 988
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/633168726307",
+  "name": "product",
+  "id": 989
+ },
+ {
+  "path": "/product/pack-1-kitchen-cleaner-spray/644871030568",
+  "name": "product",
+  "id": 990
+ },
+ {
+  "path": "/products/appliances-mixer-grinders",
+  "name": "category",
+  "term": "Mixer Grinder"
+ },
+ {
+  "path": "/product/namo-bharat-ent-nbe555-350w/641602024803",
+  "name": "product",
+  "id": 991
+ },
+ {
+  "path": "/product/padmavathi-enterprises-mixer-grinder-250/673030466582",
+  "name": "product",
+  "id": 992
+ },
+ {
+  "path": "/product/ziva-sales-meat-grinder-100w/645748474927",
+  "name": "product",
+  "id": 993
+ },
+ {
+  "path": "/product/deodap-electric-grinder-150w-1/641010495376",
+  "name": "product",
+  "id": 994
+ },
+ {
+  "path": "/product/namo-bharat-ent-nbedsg001-300w/673192721669",
+  "name": "product",
+  "id": 995
+ },
+ {
+  "path": "/product/govardhan-sales-no-200w-1/634483853190",
+  "name": "product",
+  "id": 996
+ },
+ {
+  "path": "/products/hair-straightners",
+  "name": "category",
+  "term": "Hair Straightner"
+ },
+ {
+  "path": "/product/lenon-mini-multicolor-hair-straightener/685820957349",
+  "name": "product",
+  "id": 997
+ },
+ {
+  "path": "/product/purple-dust-mini-hair-straighten/644909531657",
+  "name": "product",
+  "id": 998
+ },
+ {
+  "path": "/product/lenon-enzo-hair-serum-multicolor/631778750874",
+  "name": "product",
+  "id": 999
+ },
+ {
+  "path": "/product/denzcart-km329-black-hair-straightener/627964283721",
+  "name": "product",
+  "id": 1000
+ },
+ {
+  "path": "/product/multi-deal-mini-straightener-multicolor/647854346427",
+  "name": "product",
+  "id": 1001
+ },
+ {
+  "path": "/product/bentag-2-in-1-pn2009/655314605778",
+  "name": "product",
+  "id": 1002
+ },
+ {
+  "path": "/products/wall-stickers",
+  "name": "category",
+  "term": "Wall Stickers"
+ },
+ {
+  "path": "/product/creanya-70-cm-half-colourful/624606463710",
+  "name": "product",
+  "id": 1003
+ },
+ {
+  "path": "/product/sai-designs-1-cm-birds/640626124837",
+  "name": "product",
+  "id": 1004
+ },
+ {
+  "path": "/product/decorative-deer-head-wall-hook/678201738427",
+  "name": "product",
+  "id": 1005
+ },
+ {
+  "path": "/product/meditating-buddha-on-lotus-flower/634778849311",
+  "name": "product",
+  "id": 1006
+ },
+ {
+  "path": "/product/laxmi-charan-paduka-decorative-stickers/662881100803",
+  "name": "product",
+  "id": 1007
+ },
+ {
+  "path": "/product/archi-graphics-studio-160-cm/619407812688",
+  "name": "product",
+  "id": 1008
+ },
+ {
+  "path": "/products/appliances-water-purifiers",
+  "name": "category",
+  "term": "Water Purifier"
+ },
+ {
+  "path": "/product/ro-service-single-plastic-aqua/640182630926",
+  "name": "product",
+  "id": 1009
+ },
+ {
+  "path": "/product/kalra-magic-single-pvc-purple/634862724210",
+  "name": "product",
+  "id": 1010
+ },
+ {
+  "path": "/product/homestoreyep-single-pvc-brown-water/679774577896",
+  "name": "product",
+  "id": 1011
+ },
+ {
+  "path": "/product/kalra-magic-single-pvc-multi/657223208647",
+  "name": "product",
+  "id": 1012
+ },
+ {
+  "path": "/product/eretailer-single-pvc-red-water/684018891521",
+  "name": "product",
+  "id": 1013
+ },
+ {
+  "path": "/product/eretailer-single-pvc-multi-water/641722501839",
+  "name": "product",
+  "id": 1014
+ },
+ {
+  "path": "/products/jewelry",
+  "name": "category",
+  "term": "Jewellery"
+ },
+ {
+  "path": "/product/isubucci-silver-bracelet-pack-of/683824438819",
+  "name": "product",
+  "id": 1015
+ },
+ {
+  "path": "/product/samridhi-dc-earcuff-earrings-silver/647350404443",
+  "name": "product",
+  "id": 1016
+ },
+ {
+  "path": "/product/spiry-multicolor-bracelet-pack-of/633644482147",
+  "name": "product",
+  "id": 1017
+ },
+ {
+  "path": "/products/handbags-clutches",
+  "name": "category",
+  "term": "Handbags & Clutches"
+ },
+ {
+  "path": "/product/khatushyam-collection-shoulder-bag-pu/684705327483",
+  "name": "product",
+  "id": 1018
+ },
+ {
+  "path": "/product/the-monaina-ceapt-shoulder-bag/6341068961907086785",
+  "name": "product",
+  "id": 1019
+ },
+ {
+  "path": "/product/khatushyam-collection-shoulder-bag-pu/680694888661",
+  "name": "product",
+  "id": 1020
+ },
+ {
+  "path": "/product/baxparrow-shoulder-bag-fabric-set/660777303472",
+  "name": "product",
+  "id": 1021
+ },
+ {
+  "path": "/product/khatushyam-collection-handheld-bag-pu/662514132141",
+  "name": "product",
+  "id": 1022
+ },
+ {
+  "path": "/product/reprox-hobo-bag-pu-set/5188147389616696641",
+  "name": "product",
+  "id": 1023
+ },
+ {
+  "path": "/products/kids-toys-diapers",
+  "name": "category",
+  "term": "Diapers & Potty Training"
+ },
+ {
+  "path": "/product/kiddysoft-s-diaper-pants-pack/646821777515",
+  "name": "product",
+  "id": 1024
+ },
+ {
+  "path": "/product/jenny-garment-reusable-cloth-nappy/652827919094",
+  "name": "product",
+  "id": 1025
+ },
+ {
+  "path": "/product/arokleen-scented-wet-wipes-for/649394174090",
+  "name": "product",
+  "id": 1026
+ },
+ {
+  "path": "/product/anmolg-xxxl-cloth-diapers-pack/681892195434",
+  "name": "product",
+  "id": 1027
+ },
+ {
+  "path": "/product/kalra-magic-adjustable-waterproof-nappy/645846164425",
+  "name": "product",
+  "id": 1028
+ },
+ {
+  "path": "/product/kidogem-scented-wet-wipes-for/630588752811",
+  "name": "product",
+  "id": 1029
+ },
+ {
+  "path": "/products/electronics-earphones",
+  "name": "category",
+  "term": "Earphone"
+ },
+ {
+  "path": "/product/xybel-wrdephwhite1nos-35-mm-wired/645276723804",
+  "name": "product",
+  "id": 1030
+ },
+ {
+  "path": "/product/philips-tae1126-35-mm-wired/648522007125",
+  "name": "product",
+  "id": 1031
+ },
+ {
+  "path": "/product/bhavi-for-redmimivivoopposamsung-bluetooth-neckband/621201976622",
+  "name": "product",
+  "id": 1032
+ },
+ {
+  "path": "/product/rpm-euro-games-ge-10/659351804809",
+  "name": "product",
+  "id": 1033
+ },
+ {
+  "path": "/product/u7-in-ear-wired-earphones/678071579483",
+  "name": "product",
+  "id": 1034
+ },
+ {
+  "path": "/product/xybel-wrdephwhite1nos-35-mm-wired/676530607501",
+  "name": "product",
+  "id": 1035
+ },
+ {
+  "path": "/products/alarm-clocks",
+  "name": "category",
+  "term": "Alarm Clock"
+ },
+ {
+  "path": "/product/scodella-analog-alarm-clock-pack/629685377887",
+  "name": "product",
+  "id": 1036
+ },
+ {
+  "path": "/product/sg-digital-alarm-clock-pack/674807807777",
+  "name": "product",
+  "id": 1037
+ },
+ {
+  "path": "/product/geeo-analog-new-alarm-clock/633044622309",
+  "name": "product",
+  "id": 1038
+ },
+ {
+  "path": "/product/degosh-digital-1019-alarm-clock/638243744617",
+  "name": "product",
+  "id": 1039
+ },
+ {
+  "path": "/product/sakimo-digital-alarm-clock-pack/625845767503",
+  "name": "product",
+  "id": 1040
+ },
+ {
+  "path": "/product/charkee-digital-alarm-clock-pack/676508564696",
+  "name": "product",
+  "id": 1041
+ },
+ {
+  "path": "/products/women-apparel-sweatshirts",
+  "name": "category",
+  "term": "Sweatshirt for Women"
+ },
+ {
+  "path": "/product/twentytwo-creation-women-fleece-vneck/6917529697250886372",
+  "name": "product",
+  "id": 1042
+ },
+ {
+  "path": "/product/harpita-fleece-womens-hooded-sweatshirt/680893127814",
+  "name": "product",
+  "id": 1043
+ },
+ {
+  "path": "/product/brief-chickade-women-fleece-hooded/680639093546",
+  "name": "product",
+  "id": 1044
+ },
+ {
+  "path": "/product/nuno-women-fleece-hooded-sweatshirt/7493990424076726050",
+  "name": "product",
+  "id": 1045
+ },
+ {
+  "path": "/product/brief-chickade-women-fleece-hooded/667170575122",
+  "name": "product",
+  "id": 1046
+ },
+ {
+  "path": "/product/kanhuzzz-women-fleece-hooded-sweatshirt/7493990422851824097",
+  "name": "product",
+  "id": 1047
+ },
+ {
+  "path": "/products/women-apparel-trousers-jeans",
+  "name": "category",
+  "term": "Jeans for Women"
+ },
+ {
+  "path": "/product/kashian-womens-boyfriend-fit-highrise/8070451217131022673",
+  "name": "product",
+  "id": 1048
+ },
+ {
+  "path": "/product/sacchiyay-womens-straight-fit-highrise/5764608198655714463",
+  "name": "product",
+  "id": 1049
+ },
+ {
+  "path": "/product/kashian-womens-boyfriend-fit-highrise/5764608190922635777",
+  "name": "product",
+  "id": 1050
+ },
+ {
+  "path": "/product/yangerboys-womens-baggy-highrise-jeans/633879192981",
+  "name": "product",
+  "id": 1051
+ },
+ {
+  "path": "/product/kashian-blue-denim-relaxed-fit/663487771582",
+  "name": "product",
+  "id": 1052
+ },
+ {
+  "path": "/product/sacchiyay-womens-straight-fit-highrise/6917529655688692084",
+  "name": "product",
+  "id": 1053
+ },
+ {
+  "path": "/products/women-apparel-tees",
+  "name": "category",
+  "term": "T Shirt for Women"
+ },
+ {
+  "path": "/product/aoosh-women-cotton-blend-printed/6341068939305539444",
+  "name": "product",
+  "id": 1054
+ },
+ {
+  "path": "/product/infirax-women-cotton-regular-fit/620506766589",
+  "name": "product",
+  "id": 1055
+ },
+ {
+  "path": "/product/hellcat-women-cotton-blend-printed/6917529673337735796",
+  "name": "product",
+  "id": 1056
+ },
+ {
+  "path": "/product/senotex-women-cotton-solid-oversized/639526823096",
+  "name": "product",
+  "id": 1057
+ },
+ {
+  "path": "/product/appulse-cotton-black-tshirts/676103475707",
+  "name": "product",
+  "id": 1058
+ },
+ {
+  "path": "/product/ekadravin-pack-of-1-cotton/628723273630",
+  "name": "product",
+  "id": 1059
+ },
+ {
+  "path": "/products/women-apparel-shirts-blouses",
+  "name": "category",
+  "term": "Shirts for Women"
+ },
+ {
+  "path": "/product/qioa-women-striped-poly-cotton/641190105757",
+  "name": "product",
+  "id": 1060
+ },
+ {
+  "path": "/product/maykr-women-solid-rayon-shirt/659910420693",
+  "name": "product",
+  "id": 1061
+ },
+ {
+  "path": "/product/qioa-women-striped-cotton-shirt/6917529711976647275",
+  "name": "product",
+  "id": 1062
+ },
+ {
+  "path": "/product/canblar-women-striped-cotton-shirt/5188147453469746245",
+  "name": "product",
+  "id": 1063
+ },
+ {
+  "path": "/product/god-bless-red-cotton-shirt/653436919612",
+  "name": "product",
+  "id": 1064
+ },
+ {
+  "path": "/product/quaclo-black-rayon-womens-shirt/669787760033",
+  "name": "product",
+  "id": 1065
  }
 ]
 const router=createBrowserRouter(routes)
@@ -5285,7 +6264,7 @@ function productLink(i){visit(router.byProduct.get(Number(i)))}
 function route(){
  const path=location.pathname,product=data[router.resolve(path)?.id],listing=listingPaths.has(path)||path==='/search'
  const previous=last
- el('modal').close();el('userbox').hidden=el('suggest').hidden=el('pop').hidden=true
+ hideMenu();el('modal').close();el('userbox').hidden=el('suggest').hidden=el('pop').hidden=true
  el('homepart').hidden=!!product||listing
  el('listing').hidden=!listing
  el('full').hidden=!product

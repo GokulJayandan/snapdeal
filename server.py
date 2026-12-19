@@ -51,6 +51,9 @@ class Store(BaseHTTPRequestHandler):
                 return self.reply(200,{d: sorted(set(p['category'] for p in PRODUCTS if p['dept']==d)) for d in dict.fromkeys(p['dept'] for p in PRODUCTS)})
             if path in ('/','/index.html','/competition.zip','/analysis.json','/app.js'):
                 name='index.html' if path=='/' else path[1:]
+                if name=='competition.zip' and not (ROOT/name).exists():
+                    from package_demo import build
+                    build()
                 kind={'html':'text/html; charset=utf-8','zip':'application/zip','js':'text/javascript; charset=utf-8','json':'application/json'}[name.split('.')[-1]]
                 return self.reply(200,(ROOT/name).read_bytes(),kind)
             if path=='/api/products':

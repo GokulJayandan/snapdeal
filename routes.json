@@ -4846,5 +4846,925 @@
   "path": "/product/bolinzer-grey-mens-lifestyle-shoes/679576634756",
   "name": "product",
   "id": 908
+ },
+ {
+  "path": "/products/men-apparel-trousers",
+  "name": "category",
+  "term": "Trousers & Chinos"
+ },
+ {
+  "path": "/product/micotti-slim-flat-mens-trouser/656308993403",
+  "name": "product",
+  "id": 909
+ },
+ {
+  "path": "/product/ftx-loose-mens-formal-trouser/5188147457789013889",
+  "name": "product",
+  "id": 910
+ },
+ {
+  "path": "/product/civira-style-regular-mens-formal/638372026280",
+  "name": "product",
+  "id": 911
+ },
+ {
+  "path": "/product/ftx-loose-pleated-mens-formal/5188147406077157032",
+  "name": "product",
+  "id": 912
+ },
+ {
+  "path": "/product/zaara-fashion-regular-mens-formal/668534515881",
+  "name": "product",
+  "id": 913
+ },
+ {
+  "path": "/product/civira-style-slim-mens-formal/632033647339",
+  "name": "product",
+  "id": 914
+ },
+ {
+  "path": "/products/men-apparel-outerwear-jackets",
+  "name": "category",
+  "term": "Jacket for Men"
+ },
+ {
+  "path": "/product/cat-bunny-polyester-mens-quilted/8070451197169135435",
+  "name": "product",
+  "id": 915
+ },
+ {
+  "path": "/product/christy-world-polyester-mens-casual/5188147416818464222",
+  "name": "product",
+  "id": 916
+ },
+ {
+  "path": "/product/azf-nylon-mens-windcheater-jacket/618770867849",
+  "name": "product",
+  "id": 917
+ },
+ {
+  "path": "/product/yellow-tree-polyester-mens-casual/671241254259",
+  "name": "product",
+  "id": 918
+ },
+ {
+  "path": "/product/christy-world-nylon-mens-casual/8646911930633632900",
+  "name": "product",
+  "id": 919
+ },
+ {
+  "path": "/product/hemlock-polyester-mens-puffer-jacket/6341068961053581195",
+  "name": "product",
+  "id": 920
+ },
+ {
+  "path": "/products/men-apparel-sweaters",
+  "name": "category",
+  "term": "Sweater for Men"
+ },
+ {
+  "path": "/product/kilvested-woollen-blend-vneck-mens/6917529706807563803",
+  "name": "product",
+  "id": 921
+ },
+ {
+  "path": "/product/azizan-cotton-blend-high-neck/675877593840",
+  "name": "product",
+  "id": 922
+ },
+ {
+  "path": "/product/kilvested-woollen-blend-vneck-mens/5188147449897293339",
+  "name": "product",
+  "id": 923
+ },
+ {
+  "path": "/product/hell-bound-woollen-blend-vneck/6917529671531550917",
+  "name": "product",
+  "id": 924
+ },
+ {
+  "path": "/product/olene-woollen-blend-high-neck/6917529693400213795",
+  "name": "product",
+  "id": 925
+ },
+ {
+  "path": "/product/hell-bound-woollen-blend-vneck/5764608166924703941",
+  "name": "product",
+  "id": 926
+ },
+ {
+  "path": "/products/men-apparel-tracksuits",
+  "name": "category",
+  "term": "Tracksuit for Men"
+ },
+ {
+  "path": "/product/forbro-black-cotton-blend-regular/663527128880",
+  "name": "product",
+  "id": 927
+ },
+ {
+  "path": "/product/vcanee-black-cotton-blend-regular/653488760730",
+  "name": "product",
+  "id": 928
+ },
+ {
+  "path": "/product/yuvraah-white-cotton-blend-regular/5764608161934014306",
+  "name": "product",
+  "id": 929
+ },
+ {
+  "path": "/product/vcanee-black-cotton-blend-regular/659170283865",
+  "name": "product",
+  "id": 930
+ },
+ {
+  "path": "/product/nb-nicky-boy-multicolor-6/7205760043307498454",
+  "name": "product",
+  "id": 931
+ },
+ {
+  "path": "/product/yuuki-mens-nsl-stripe-ts/629809993358",
+  "name": "product",
+  "id": 932
+ },
+ {
+  "path": "/products/mens-footwear-loafers",
+  "name": "category",
+  "term": "Loafers for Men"
+ },
+ {
+  "path": "/product/zxyzo-black-loafers/658106420480",
+  "name": "product",
+  "id": 933
+ },
+ {
+  "path": "/product/prolific-black-loafers/668339596195",
+  "name": "product",
+  "id": 934
+ },
+ {
+  "path": "/product/sir-corbett-tan-mens-horsebit/683043754792",
+  "name": "product",
+  "id": 935
+ },
+ {
+  "path": "/product/ryko-grey-mens-outdoor-shoes/684411713175",
+  "name": "product",
+  "id": 936
+ },
+ {
+  "path": "/product/john-karsun-blue-mens-slip/639636145942",
+  "name": "product",
+  "id": 937
+ },
+ {
+  "path": "/product/hotspot-beige-mens-slip-on/674083394941",
+  "name": "product",
+  "id": 938
+ },
+ {
+  "path": "/products/mens-footwear-slippers-floaters",
+  "name": "category",
+  "term": "Slippers for Men"
+ },
+ {
+  "path": "/product/lyvi-lwsod-multi-color-mens/657240215929",
+  "name": "product",
+  "id": 939
+ },
+ {
+  "path": "/product/campus-navy-mens-daily-slipper/5764608148588195915",
+  "name": "product",
+  "id": 940
+ },
+ {
+  "path": "/product/calibrel-zxt333-brown-mens-slide/636252295442",
+  "name": "product",
+  "id": 941
+ },
+ {
+  "path": "/product/campus-light-grey-mens-slide/8070451164066736401",
+  "name": "product",
+  "id": 942
+ },
+ {
+  "path": "/product/asian-safari14cmousbeig-brown-mens-thong/6917529706559363334",
+  "name": "product",
+  "id": 943
+ },
+ {
+  "path": "/product/lyvi-multi-color-thong-flip/627458686857",
+  "name": "product",
+  "id": 944
+ },
+ {
+  "path": "/products/mens-footwear-sandals",
+  "name": "category",
+  "term": "Sandals for Men"
+ },
+ {
+  "path": "/product/campus-black-mens-sandals/6917529680089791652",
+  "name": "product",
+  "id": 945
+ },
+ {
+  "path": "/product/clymb-blue-mens-floater-sandals/641129191733",
+  "name": "product",
+  "id": 946
+ },
+ {
+  "path": "/product/campus-navy-synthetic-floater-sandals/8070451167968356392",
+  "name": "product",
+  "id": 947
+ },
+ {
+  "path": "/product/ajanta-brown-mens-floater-sandals/671509532366",
+  "name": "product",
+  "id": 948
+ },
+ {
+  "path": "/product/fashion-victim-leather-sandals-beige/638758546885",
+  "name": "product",
+  "id": 949
+ },
+ {
+  "path": "/product/karrashoe-brown-mens/657798187601",
+  "name": "product",
+  "id": 950
+ },
+ {
+  "path": "/products/mens-footwear-formal-shoes",
+  "name": "category",
+  "term": "Formal Shoes for Men"
+ },
+ {
+  "path": "/product/tr-brown-mens-derby-formal/662624401433",
+  "name": "product",
+  "id": 951
+ },
+ {
+  "path": "/product/lofgreen-black-mens-derby-formal/644622635423",
+  "name": "product",
+  "id": 952
+ },
+ {
+  "path": "/product/tr-black-mens-derby-formal/620249930289",
+  "name": "product",
+  "id": 953
+ },
+ {
+  "path": "/product/rising-wolf-green-mens-slip/6917529652062196351",
+  "name": "product",
+  "id": 954
+ },
+ {
+  "path": "/product/bata-black-mens-derby-formal/650380084545",
+  "name": "product",
+  "id": 955
+ },
+ {
+  "path": "/product/bee-u-nik-black-mens/663821850414",
+  "name": "product",
+  "id": 956
+ },
+ {
+  "path": "/products/lifestyle-wallets",
+  "name": "category",
+  "term": "Wallets"
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/675861068081",
+  "name": "product",
+  "id": 957
+ },
+ {
+  "path": "/product/viya-lifestyle-women-silk-blend/639022560193",
+  "name": "product",
+  "id": 958
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/668060602908",
+  "name": "product",
+  "id": 959
+ },
+ {
+  "path": "/product/viya-lifestyle-women-silk-blend/625219056052",
+  "name": "product",
+  "id": 960
+ },
+ {
+  "path": "/product/viya-lifestyle-women-viscose-embroidered/668567445088",
+  "name": "product",
+  "id": 961
+ },
+ {
+  "path": "/product/sun-fashion-and-lifestyle-women/8070451204303613187",
+  "name": "product",
+  "id": 962
+ },
+ {
+  "path": "/products/lifestyle-belts",
+  "name": "category",
+  "term": "Belts"
+ },
+ {
+  "path": "/product/mandev-black-nylon-mens-belts/639059077605",
+  "name": "product",
+  "id": 963
+ },
+ {
+  "path": "/product/loopa-black-leather-mens-formal/634014569693",
+  "name": "product",
+  "id": 964
+ },
+ {
+  "path": "/product/lyvi-black-faux-leather-mens/684251613174",
+  "name": "product",
+  "id": 965
+ },
+ {
+  "path": "/product/kgf-black-leather-mens-casual/652467818117",
+  "name": "product",
+  "id": 966
+ },
+ {
+  "path": "/product/lyvi-black-100-leather-mens/658297982508",
+  "name": "product",
+  "id": 967
+ },
+ {
+  "path": "/product/zacharias-brown-canvas-mens-casual/645346615693",
+  "name": "product",
+  "id": 968
+ },
+ {
+  "path": "/products/lifestyle-laptop-bags",
+  "name": "category",
+  "term": "Laptop Bags"
+ },
+ {
+  "path": "/product/leather-world-laptop-messenger-bag/652765851020",
+  "name": "product",
+  "id": 969
+ },
+ {
+  "path": "/product/lorem-grey-faux-leather-folio/633563389543",
+  "name": "product",
+  "id": 970
+ },
+ {
+  "path": "/product/fipple-35-ltrs-bronze-laptop/646855815230",
+  "name": "product",
+  "id": 971
+ },
+ {
+  "path": "/product/leather-world-up-to-17/683474123090",
+  "name": "product",
+  "id": 972
+ },
+ {
+  "path": "/product/raylan-brown-leather-office-bag/660599537065",
+  "name": "product",
+  "id": 973
+ },
+ {
+  "path": "/product/omron-bags-25-ltrs-black/622878547959",
+  "name": "product",
+  "id": 974
+ },
+ {
+  "path": "/products/womens-footwear-heeled-slipon-pump",
+  "name": "category",
+  "term": "Heels for Women"
+ },
+ {
+  "path": "/product/gg360-black-womens-sandal-heels/684189397725",
+  "name": "product",
+  "id": 975
+ },
+ {
+  "path": "/product/stylestry-black-womens-sandal-heels/6917529659369363922",
+  "name": "product",
+  "id": 976
+ },
+ {
+  "path": "/product/shoetopia-gold-womens-mules-heels/6917529703569663671",
+  "name": "product",
+  "id": 977
+ },
+ {
+  "path": "/product/gg360-maroon-womens-sandal-heels/658111634837",
+  "name": "product",
+  "id": 978
+ },
+ {
+  "path": "/products/curtains",
+  "name": "category",
+  "term": "Curtains"
+ },
+ {
+  "path": "/product/tanishka-pink-plain-polyester-door/623683232580",
+  "name": "product",
+  "id": 979
+ },
+ {
+  "path": "/product/sai-arpan-solid-transparent-eyelet/659272479079",
+  "name": "product",
+  "id": 980
+ },
+ {
+  "path": "/product/phyto-home-set-of-2/622629661497",
+  "name": "product",
+  "id": 981
+ },
+ {
+  "path": "/product/sai-arpan-abstract-blackout-eyelet/631277046054",
+  "name": "product",
+  "id": 982
+ },
+ {
+  "path": "/product/tramb-abstract-room-darkening-eyelet/648474087058",
+  "name": "product",
+  "id": 983
+ },
+ {
+  "path": "/product/phyto-home-set-of-2/664825385769",
+  "name": "product",
+  "id": 984
+ },
+ {
+  "path": "/products/appliances-gas-stoves-hobs",
+  "name": "category",
+  "term": "Gas Stove"
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/646906754082",
+  "name": "product",
+  "id": 985
+ },
+ {
+  "path": "/product/kitchen-cleaner-spray-oil-grease/639705884086",
+  "name": "product",
+  "id": 986
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/622196805916",
+  "name": "product",
+  "id": 987
+ },
+ {
+  "path": "/product/multipurpose-cleaning-powder-for-kitchen/629746488987",
+  "name": "product",
+  "id": 988
+ },
+ {
+  "path": "/product/multifunctional-kitchen-appliance-cleaner-spray/633168726307",
+  "name": "product",
+  "id": 989
+ },
+ {
+  "path": "/product/pack-1-kitchen-cleaner-spray/644871030568",
+  "name": "product",
+  "id": 990
+ },
+ {
+  "path": "/products/appliances-mixer-grinders",
+  "name": "category",
+  "term": "Mixer Grinder"
+ },
+ {
+  "path": "/product/namo-bharat-ent-nbe555-350w/641602024803",
+  "name": "product",
+  "id": 991
+ },
+ {
+  "path": "/product/padmavathi-enterprises-mixer-grinder-250/673030466582",
+  "name": "product",
+  "id": 992
+ },
+ {
+  "path": "/product/ziva-sales-meat-grinder-100w/645748474927",
+  "name": "product",
+  "id": 993
+ },
+ {
+  "path": "/product/deodap-electric-grinder-150w-1/641010495376",
+  "name": "product",
+  "id": 994
+ },
+ {
+  "path": "/product/namo-bharat-ent-nbedsg001-300w/673192721669",
+  "name": "product",
+  "id": 995
+ },
+ {
+  "path": "/product/govardhan-sales-no-200w-1/634483853190",
+  "name": "product",
+  "id": 996
+ },
+ {
+  "path": "/products/hair-straightners",
+  "name": "category",
+  "term": "Hair Straightner"
+ },
+ {
+  "path": "/product/lenon-mini-multicolor-hair-straightener/685820957349",
+  "name": "product",
+  "id": 997
+ },
+ {
+  "path": "/product/purple-dust-mini-hair-straighten/644909531657",
+  "name": "product",
+  "id": 998
+ },
+ {
+  "path": "/product/lenon-enzo-hair-serum-multicolor/631778750874",
+  "name": "product",
+  "id": 999
+ },
+ {
+  "path": "/product/denzcart-km329-black-hair-straightener/627964283721",
+  "name": "product",
+  "id": 1000
+ },
+ {
+  "path": "/product/multi-deal-mini-straightener-multicolor/647854346427",
+  "name": "product",
+  "id": 1001
+ },
+ {
+  "path": "/product/bentag-2-in-1-pn2009/655314605778",
+  "name": "product",
+  "id": 1002
+ },
+ {
+  "path": "/products/wall-stickers",
+  "name": "category",
+  "term": "Wall Stickers"
+ },
+ {
+  "path": "/product/creanya-70-cm-half-colourful/624606463710",
+  "name": "product",
+  "id": 1003
+ },
+ {
+  "path": "/product/sai-designs-1-cm-birds/640626124837",
+  "name": "product",
+  "id": 1004
+ },
+ {
+  "path": "/product/decorative-deer-head-wall-hook/678201738427",
+  "name": "product",
+  "id": 1005
+ },
+ {
+  "path": "/product/meditating-buddha-on-lotus-flower/634778849311",
+  "name": "product",
+  "id": 1006
+ },
+ {
+  "path": "/product/laxmi-charan-paduka-decorative-stickers/662881100803",
+  "name": "product",
+  "id": 1007
+ },
+ {
+  "path": "/product/archi-graphics-studio-160-cm/619407812688",
+  "name": "product",
+  "id": 1008
+ },
+ {
+  "path": "/products/appliances-water-purifiers",
+  "name": "category",
+  "term": "Water Purifier"
+ },
+ {
+  "path": "/product/ro-service-single-plastic-aqua/640182630926",
+  "name": "product",
+  "id": 1009
+ },
+ {
+  "path": "/product/kalra-magic-single-pvc-purple/634862724210",
+  "name": "product",
+  "id": 1010
+ },
+ {
+  "path": "/product/homestoreyep-single-pvc-brown-water/679774577896",
+  "name": "product",
+  "id": 1011
+ },
+ {
+  "path": "/product/kalra-magic-single-pvc-multi/657223208647",
+  "name": "product",
+  "id": 1012
+ },
+ {
+  "path": "/product/eretailer-single-pvc-red-water/684018891521",
+  "name": "product",
+  "id": 1013
+ },
+ {
+  "path": "/product/eretailer-single-pvc-multi-water/641722501839",
+  "name": "product",
+  "id": 1014
+ },
+ {
+  "path": "/products/jewelry",
+  "name": "category",
+  "term": "Jewellery"
+ },
+ {
+  "path": "/product/isubucci-silver-bracelet-pack-of/683824438819",
+  "name": "product",
+  "id": 1015
+ },
+ {
+  "path": "/product/samridhi-dc-earcuff-earrings-silver/647350404443",
+  "name": "product",
+  "id": 1016
+ },
+ {
+  "path": "/product/spiry-multicolor-bracelet-pack-of/633644482147",
+  "name": "product",
+  "id": 1017
+ },
+ {
+  "path": "/products/handbags-clutches",
+  "name": "category",
+  "term": "Handbags & Clutches"
+ },
+ {
+  "path": "/product/khatushyam-collection-shoulder-bag-pu/684705327483",
+  "name": "product",
+  "id": 1018
+ },
+ {
+  "path": "/product/the-monaina-ceapt-shoulder-bag/6341068961907086785",
+  "name": "product",
+  "id": 1019
+ },
+ {
+  "path": "/product/khatushyam-collection-shoulder-bag-pu/680694888661",
+  "name": "product",
+  "id": 1020
+ },
+ {
+  "path": "/product/baxparrow-shoulder-bag-fabric-set/660777303472",
+  "name": "product",
+  "id": 1021
+ },
+ {
+  "path": "/product/khatushyam-collection-handheld-bag-pu/662514132141",
+  "name": "product",
+  "id": 1022
+ },
+ {
+  "path": "/product/reprox-hobo-bag-pu-set/5188147389616696641",
+  "name": "product",
+  "id": 1023
+ },
+ {
+  "path": "/products/kids-toys-diapers",
+  "name": "category",
+  "term": "Diapers & Potty Training"
+ },
+ {
+  "path": "/product/kiddysoft-s-diaper-pants-pack/646821777515",
+  "name": "product",
+  "id": 1024
+ },
+ {
+  "path": "/product/jenny-garment-reusable-cloth-nappy/652827919094",
+  "name": "product",
+  "id": 1025
+ },
+ {
+  "path": "/product/arokleen-scented-wet-wipes-for/649394174090",
+  "name": "product",
+  "id": 1026
+ },
+ {
+  "path": "/product/anmolg-xxxl-cloth-diapers-pack/681892195434",
+  "name": "product",
+  "id": 1027
+ },
+ {
+  "path": "/product/kalra-magic-adjustable-waterproof-nappy/645846164425",
+  "name": "product",
+  "id": 1028
+ },
+ {
+  "path": "/product/kidogem-scented-wet-wipes-for/630588752811",
+  "name": "product",
+  "id": 1029
+ },
+ {
+  "path": "/products/electronics-earphones",
+  "name": "category",
+  "term": "Earphone"
+ },
+ {
+  "path": "/product/xybel-wrdephwhite1nos-35-mm-wired/645276723804",
+  "name": "product",
+  "id": 1030
+ },
+ {
+  "path": "/product/philips-tae1126-35-mm-wired/648522007125",
+  "name": "product",
+  "id": 1031
+ },
+ {
+  "path": "/product/bhavi-for-redmimivivoopposamsung-bluetooth-neckband/621201976622",
+  "name": "product",
+  "id": 1032
+ },
+ {
+  "path": "/product/rpm-euro-games-ge-10/659351804809",
+  "name": "product",
+  "id": 1033
+ },
+ {
+  "path": "/product/u7-in-ear-wired-earphones/678071579483",
+  "name": "product",
+  "id": 1034
+ },
+ {
+  "path": "/product/xybel-wrdephwhite1nos-35-mm-wired/676530607501",
+  "name": "product",
+  "id": 1035
+ },
+ {
+  "path": "/products/alarm-clocks",
+  "name": "category",
+  "term": "Alarm Clock"
+ },
+ {
+  "path": "/product/scodella-analog-alarm-clock-pack/629685377887",
+  "name": "product",
+  "id": 1036
+ },
+ {
+  "path": "/product/sg-digital-alarm-clock-pack/674807807777",
+  "name": "product",
+  "id": 1037
+ },
+ {
+  "path": "/product/geeo-analog-new-alarm-clock/633044622309",
+  "name": "product",
+  "id": 1038
+ },
+ {
+  "path": "/product/degosh-digital-1019-alarm-clock/638243744617",
+  "name": "product",
+  "id": 1039
+ },
+ {
+  "path": "/product/sakimo-digital-alarm-clock-pack/625845767503",
+  "name": "product",
+  "id": 1040
+ },
+ {
+  "path": "/product/charkee-digital-alarm-clock-pack/676508564696",
+  "name": "product",
+  "id": 1041
+ },
+ {
+  "path": "/products/women-apparel-sweatshirts",
+  "name": "category",
+  "term": "Sweatshirt for Women"
+ },
+ {
+  "path": "/product/twentytwo-creation-women-fleece-vneck/6917529697250886372",
+  "name": "product",
+  "id": 1042
+ },
+ {
+  "path": "/product/harpita-fleece-womens-hooded-sweatshirt/680893127814",
+  "name": "product",
+  "id": 1043
+ },
+ {
+  "path": "/product/brief-chickade-women-fleece-hooded/680639093546",
+  "name": "product",
+  "id": 1044
+ },
+ {
+  "path": "/product/nuno-women-fleece-hooded-sweatshirt/7493990424076726050",
+  "name": "product",
+  "id": 1045
+ },
+ {
+  "path": "/product/brief-chickade-women-fleece-hooded/667170575122",
+  "name": "product",
+  "id": 1046
+ },
+ {
+  "path": "/product/kanhuzzz-women-fleece-hooded-sweatshirt/7493990422851824097",
+  "name": "product",
+  "id": 1047
+ },
+ {
+  "path": "/products/women-apparel-trousers-jeans",
+  "name": "category",
+  "term": "Jeans for Women"
+ },
+ {
+  "path": "/product/kashian-womens-boyfriend-fit-highrise/8070451217131022673",
+  "name": "product",
+  "id": 1048
+ },
+ {
+  "path": "/product/sacchiyay-womens-straight-fit-highrise/5764608198655714463",
+  "name": "product",
+  "id": 1049
+ },
+ {
+  "path": "/product/kashian-womens-boyfriend-fit-highrise/5764608190922635777",
+  "name": "product",
+  "id": 1050
+ },
+ {
+  "path": "/product/yangerboys-womens-baggy-highrise-jeans/633879192981",
+  "name": "product",
+  "id": 1051
+ },
+ {
+  "path": "/product/kashian-blue-denim-relaxed-fit/663487771582",
+  "name": "product",
+  "id": 1052
+ },
+ {
+  "path": "/product/sacchiyay-womens-straight-fit-highrise/6917529655688692084",
+  "name": "product",
+  "id": 1053
+ },
+ {
+  "path": "/products/women-apparel-tees",
+  "name": "category",
+  "term": "T Shirt for Women"
+ },
+ {
+  "path": "/product/aoosh-women-cotton-blend-printed/6341068939305539444",
+  "name": "product",
+  "id": 1054
+ },
+ {
+  "path": "/product/infirax-women-cotton-regular-fit/620506766589",
+  "name": "product",
+  "id": 1055
+ },
+ {
+  "path": "/product/hellcat-women-cotton-blend-printed/6917529673337735796",
+  "name": "product",
+  "id": 1056
+ },
+ {
+  "path": "/product/senotex-women-cotton-solid-oversized/639526823096",
+  "name": "product",
+  "id": 1057
+ },
+ {
+  "path": "/product/appulse-cotton-black-tshirts/676103475707",
+  "name": "product",
+  "id": 1058
+ },
+ {
+  "path": "/product/ekadravin-pack-of-1-cotton/628723273630",
+  "name": "product",
+  "id": 1059
+ },
+ {
+  "path": "/products/women-apparel-shirts-blouses",
+  "name": "category",
+  "term": "Shirts for Women"
+ },
+ {
+  "path": "/product/qioa-women-striped-poly-cotton/641190105757",
+  "name": "product",
+  "id": 1060
+ },
+ {
+  "path": "/product/maykr-women-solid-rayon-shirt/659910420693",
+  "name": "product",
+  "id": 1061
+ },
+ {
+  "path": "/product/qioa-women-striped-cotton-shirt/6917529711976647275",
+  "name": "product",
+  "id": 1062
+ },
+ {
+  "path": "/product/canblar-women-striped-cotton-shirt/5188147453469746245",
+  "name": "product",
+  "id": 1063
+ },
+ {
+  "path": "/product/god-bless-red-cotton-shirt/653436919612",
+  "name": "product",
+  "id": 1064
+ },
+ {
+  "path": "/product/quaclo-black-rayon-womens-shirt/669787760033",
+  "name": "product",
+  "id": 1065
  }
 ]

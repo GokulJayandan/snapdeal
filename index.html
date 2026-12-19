@@ -194,6 +194,45 @@ textarea{font:inherit;border:1px solid #ccc;width:100%;display:block;padding:12p
 #listing article p{overflow-wrap:anywhere}
 #listing .photo img{object-fit:contain}
 @media(max-width:880px){.shelf>div{grid-template-columns:repeat(3,1fr)}}
+</style><style>#pop.departmentMenu{
+ width:min(calc(218px * var(--columns)),93%);
+ grid-template-columns:repeat(var(--columns),minmax(0,1fr));
+ gap:0;top:calc(100% - 7px);padding:13px 0 14px;background:white;
+ border:1px solid #ddd;border-radius:13px;box-shadow:0 5px 12px #0001;
+ max-height:calc(100vh - 180px);overflow:auto;overscroll-behavior:contain;
+}
+#pop.departmentMenu>div{padding:0 12px}
+#pop.departmentMenu>div+div{border-left:2px solid #e4e4e4}
+#pop.departmentMenu>div>div+div{border-top:2px solid #e4e4e4;margin-top:7px;padding-top:7px}
+#pop.departmentMenu a{color:#555;font-size:12px;line-height:19px;display:block;text-decoration:none;overflow-wrap:anywhere}
+#pop.departmentMenu .groupTitle{font-weight:bold;color:#222;font-size:11px;line-height:16px}
+#pop.departmentMenu .allLink{color:#179df3}
+#pop.departmentMenu a:hover,#pop.departmentMenu a:focus-visible{color:#e40046;text-decoration:underline}
+#pop.departmentMenu a[target]:after{content:' ↗';color:#888;font-size:10px;opacity:0}
+#pop.departmentMenu a[target]:is(:hover,:focus-visible):after{opacity:1}
+#departments button[aria-expanded=true]{color:#f32248;background:white}
+#departments button[aria-expanded=true] img{outline:1px solid #f32248;border-radius:7px}
+#departments button:hover{background:white}
+body:not(.innerpage) #topnav .brand{margin-right:auto!important}
+body:not(.innerpage) #finder{margin-left:0;flex:1;max-width:52%}
+body:not(.innerpage) #topnav{gap:2.35%;width:92.4%}
+body:not(.innerpage) #departments{margin:0 3.8%;height:52px}
+body:not(.innerpage) #topnav .download{width:14.7%}
+@media(max-width:700px){
+ #pop.departmentMenu{grid-template-columns:1fr;max-height:55vh}
+ #pop.departmentMenu>div+div{border:0}
+ body:not(.innerpage) #finder{max-width:100%;flex:auto}
+}
+body:not(.innerpage) #topnav .brand{background:linear-gradient(90deg,#ff2347 0 22%,#303030 22%);mask:url(/assets/whitebrand) center/contain no-repeat}
+@media(min-width:1000px) and (max-width:1320px){
+ #promo img{aspect-ratio:3.12}
+ body:not(.innerpage) #topnav{height:78px}
+ body:not(.innerpage) #topnav .brand{width:150px;flex-shrink:0}
+ body:not(.innerpage) #topnav .download{padding:0 25px}
+ #pop.departmentMenu{padding:12px 0;max-height:calc(100vh - 181px)}
+ #pop.departmentMenu>div>div+div{margin-top:6px;padding-top:6px}
+ #pop.departmentMenu .groupTitle{line-height:17px}
+}
 </style><div id=utility><div><b>FREE Delivery</b><b>7 Days Easy Returns</b><b>Best Prices</b></div><span class=slogan>India’s Leading Online Shopping Destination</span><div><a href="https://blog.snapdeal.com/">▤　Our Blog</a>　　 <a href="https://www.snapdeal.com/helpcenter">ⓘ　Help Center</a>　　 <a href="https://sellers.snapdeal.com/">▣　Sell on Snapdeal</a></div></div>
 <header><nav id=topnav><a class=brand href="/" aria-label="Snapdeal home"></a>
 <button id=hamburger aria-label="Browse departments">☰</button><div id=finder><button id=search aria-label=Search><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="M16 16L23 23"/></svg></button><input type=search id=q aria-label="Search products" placeholder="Search for Brands & Products" autocomplete=off><div id=suggest hidden></div></div>
