@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: snapdeal
+    runtime: python
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: python3 server.py
+    healthCheckPath: /api/products/0
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7

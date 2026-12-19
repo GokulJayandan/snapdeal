@@ -1,19 +1,27 @@
 async function api(path,method='GET',body){
  const options={method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body),keepalive:method!=='GET'}
  let response
+ try{
  switch(path){
  case 'products':response=await fetch('/api/products');break
  case 'state':response=await fetch('/api/state',options);break
  case 'orders':response=await fetch('/api/orders',options);break
  default:throw Error('Unknown storefront resource')
  }
- const value=await response.json()
- if(!response.ok)throw Error(value.error||'Store unavailable')
+ }catch(e){if(e instanceof TypeError){const err=Error('Could not reach the store.');err.status=0;throw err}throw e}
+ const value=await response.json().catch(()=>({}))
+ if(!response.ok){const err=Error(value.error||'Store unavailable.');err.status=response.status;throw err}
+ clearWarning()
  return value
 }
-function warn(err){
+function warn(err,sticky=false){
  const banner=document.getElementById('warning')
- banner.hidden=false;banner.textContent=err.message+' Reload before continuing.'
+ banner.hidden=false;banner.dataset.sticky=sticky?'1':''
+ banner.textContent=err.message+(/reload/i.test(err.message)?'':sticky?' Reload before continuing.':' Please try again.')
+}
+function clearWarning(){
+ const banner=document.getElementById('warning')
+ if(banner&&!banner.dataset.sticky){banner.hidden=true;banner.textContent=''}
 }
 async function boot(){
  const [data,state]=await Promise.all([api('products'),api('state')])
@@ -24,7 +32,10 @@ async function boot(){
  if(failure)return
  const next=await api('state','PUT',{...snapshot,version})
  version=next.version
- }).catch(e=>{failure=e;warn(e)})
+ }).catch(e=>{
+ if(e.status===409||e.status===422){failure=e;warn(e,true)}
+ else warn(e)
+ })
  }
  const el=id=>document.getElementById(id), money=v=>'₹'+v.toLocaleString('en-IN')
 let selected=0,days=30
@@ -6324,4 +6335,4 @@ el('orders').onclick=async()=>{
 }
 el('store').hidden=false
 }
-boot().catch(warn)
+boot().catch(e=>warn(e,true))
