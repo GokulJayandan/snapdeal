@@ -33,6 +33,8 @@ Open directory.html in a browser to search the local page paths. The directory a
 
 Run `python3 verify_routes.py` to compare REA's report against routes.json and confirm the analyzed source matches app.js. The route test requests each local page, checks the rendered product or listing, and separately exercises reload, browser history, gallery selection and Buy Now. Buy Now submits a direct selection with the current version to POST /api/orders and preserves the cart.
 
+Text files are normalized to LF by `.gitattributes`; this keeps the source digest stable across Windows and Linux checkouts, including when Git's global `core.autocrlf` setting differs.
+
 There are 52 products with multiple gallery images. Remaining pages use the available photo. The sample has 110 public reviews across 24 products, detailed specifications on 58 products and descriptions on 43. Guest reviews, questions, recently viewed products and recent searches stay in local browser storage. No live answers are supplied. Pincode entry checks format locally only. The captured offers and campaign ordering can differ from the live site. Account, support, and external content are outside local route coverage.
 
 
