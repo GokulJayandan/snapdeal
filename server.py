@@ -80,8 +80,12 @@ class Store(BaseHTTPRequestHandler):
         with closing(sqlite3.connect(DB)) as db, db:
             db.execute('BEGIN IMMEDIATE')
             row=db.execute('SELECT cart,saved,version FROM state WHERE sid=?',(sid,)).fetchone()
+            # A guest save can outlive its server-side session (free-tier restart or another
+            # serverless instance). The browser still holds the whole cart, so start a fresh
+            # guest session and accept the validated snapshot. Orders still need the session.
+            fresh=not row and method=='PUT'
             if not row:
-                if method!='GET': return self.reply(409,{'error':'Session expired. Reload the page.'})
+                if method=='POST': return self.reply(409,{'error':'Session expired. Reload the page.'})
                 self.cookie=sid=secrets.token_urlsafe(24)
                 row=('{}','[]',0)
                 db.execute('INSERT INTO state VALUES(?,?,?,?)',(sid,*row))
@@ -91,7 +95,7 @@ class Store(BaseHTTPRequestHandler):
                 return self.reply(200,[dict(id=i,cart=json.loads(c),total=t,created=d) for i,c,t,d in rows])
             result={}
             if method!='GET':
-                if body.get('version')!=v:
+                if not fresh and body.get('version')!=v:
                     return self.reply(409,{'error':'Your cart changed. Reload to refresh.'})
                 if method=='PUT':
                     cart,saved=body.get('cart'),body.get('saved')
