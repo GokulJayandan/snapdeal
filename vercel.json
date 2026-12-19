@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{server.py,routes.json,catalog.json,index.html,app.js,assets/**}"
+    }
+  },
+  "routes": [
+    { "src": "/analysis\\.json", "dest": "/analysis.json" },
+    { "src": "/web-bundle\\.json", "dest": "/web-bundle.json" },
+    { "src": "/directory\\.html", "dest": "/directory.html" },
+    { "src": "/app\\.js", "dest": "/app.js" },
+    { "src": "/(.*)", "dest": "/api/index.py" }
+  ]
+}
