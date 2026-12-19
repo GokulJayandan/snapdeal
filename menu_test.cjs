@@ -1,10 +1,10 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('node:assert/strict');
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('node:assert/strict');
 (async()=>{const b=await launchBrowser()
 try{
 const p=await b.newPage({viewport:{width:1264,height:587},deviceScaleFactor:1.5})
 p.setDefaultTimeout(12000);const errors=[]
 p.on('pageerror',e=>errors.push(e.message))
-await p.goto('http://localhost:3000/')
+await p.goto(baseURL+'/')
 const menu=p.locator('#pop')
 const triggers=p.locator('#departments button')
 await triggers.first().hover()
@@ -24,8 +24,8 @@ for(let i=0;i<12;i++){
  const links=await menu.locator('a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')))
  assert(links.length>1)
  for(const path of links){
- const destination=new URL(path,'http://localhost:3000')
- if(destination.origin!=='http://localhost:3000')external++
+ const destination=new URL(path,baseURL)
+ if(destination.origin!==new URL(baseURL).origin)external++
  else{assert(paths.has(destination.pathname),path);local++}
  }
  await p.keyboard.press('Escape');await menu.waitFor({state:'hidden'})

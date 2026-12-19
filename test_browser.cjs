@@ -12,9 +12,10 @@ const candidates = [
 ].filter(Boolean)
 
 const executablePath = candidates.find(candidate => fs.existsSync(candidate))
+const baseURL = process.env.BASE_URL || 'http://localhost:3000'
 
 function launchBrowser() {
   return chromium.launch({ ...(executablePath ? { executablePath } : {}), args: ['--no-sandbox'] })
 }
 
-module.exports = { launchBrowser }
+module.exports = { launchBrowser, baseURL }

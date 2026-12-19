@@ -1,4 +1,4 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('node:assert/strict'),fs=require('fs')
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('node:assert/strict'),fs=require('fs')
 ;(async()=>{
  const b=await launchBrowser()
  try{
@@ -6,7 +6,7 @@ const {launchBrowser}=require('./test_browser.cjs'),assert=require('node:assert/
  p.setDefaultTimeout(16000)
  p.on('pageerror',e=>errors.push(e.message))
  p.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])})
- const root='http://localhost:3000',routes=require('./routes.json'),data=require('./catalog.json')
+ const root=baseURL,routes=require('./routes.json'),data=require('./catalog.json')
  await p.goto(root);await p.waitForSelector('#promo')
  await p.click('#promo');await p.waitForSelector('article')
  const listing=p.url()

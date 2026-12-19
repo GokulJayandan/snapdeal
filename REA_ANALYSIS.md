@@ -1,12 +1,12 @@
 # REA analysis
 
-REA 7.2.0 static analysis was regenerated from `local-app/frontend.js`, a copy of the final `app.js`. The storefront was also captured in a dedicated Chromium session from `http://127.0.0.1:3001/` using the documented CDP workflow.
+REA 7.2.0 static analysis was regenerated from `local-app/frontend.js`, a copy of the final `app.js`. The storefront was also captured in a dedicated Chromium session from `http://127.0.0.1:3005/` using the documented CDP workflow.
 
 ## Evidence summary
 
 - Static application route inventory: 1,154 paths.
 - Captured web bundle route inventory: 1,154 paths.
-- Source SHA-256 in both reports: `0e3ef8ab6774627f931725d3cf5be8a7ea98b63c3efac8ae08448dda54029716`.
+- Source SHA-256 in both reports: `7d4d22e6ef56af477988d34557cf6bf2188da9a1592257ffdd1568c82e48ce8c`.
 - Observed frontend API candidates: `/api/products`, `/api/state`, `/api/orders`.
 - `verify_routes.py`: passed route set, source digest, served bundle, and endpoint checks.
 

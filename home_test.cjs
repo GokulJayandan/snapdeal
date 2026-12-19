@@ -1,9 +1,9 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('assert/strict');
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('assert/strict');
 (async()=>{const b=await launchBrowser()
 try{
 const p=await b.newPage({viewport:{width:1440,height:950}}),errors=[]
 p.setDefaultTimeout(16000);p.on('pageerror',e=>errors.push(e.message))
-await p.goto('http://localhost:3000/');await p.waitForSelector('#promo')
+await p.goto(baseURL+'/');await p.waitForSelector('#promo')
 await p.click('#more');assert.equal(await p.locator('#explore button').count(),36)
 for(let i=0;i<7;i++){await p.locator('#dots button').nth(i).click();await p.locator('#campaign').evaluate(i=>i.decode())}
 const links=await p.locator('#homepart [data-shop],#departments [data-shop]').evaluateAll(a=>a.map(x=>x.dataset.shop))

@@ -1,8 +1,9 @@
-import http.cookiejar, urllib.request, urllib.error, json
+import http.cookiejar, urllib.request, urllib.error, json, os
+BASE_URL=os.environ.get('BASE_URL','http://localhost:3000').rstrip('/')
 def client():
     session=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
     def send(path,method='GET',body=None,status=200):
-        req=urllib.request.Request('http://localhost:3000/api/'+path,method=method,data=json.dumps(body).encode() if body else None,headers={'Content-Type':'application/json'})
+        req=urllib.request.Request(BASE_URL+'/api/'+path,method=method,data=json.dumps(body).encode() if body else None,headers={'Content-Type':'application/json'})
         try: resp=session.open(req)
         except urllib.error.HTTPError as exc: resp=exc
         assert resp.status==status,(path,resp.status,resp.read())
