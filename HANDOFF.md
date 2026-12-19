@@ -3,7 +3,7 @@
 - Objective: continue the Snapdeal desktop storefront reconstruction in the existing repository.
 - Repository: https://github.com/GokulJayandan/snapdeal.git
 - Branch: `main`.
-- Current working commit: see `git rev-parse HEAD`; push verified milestones only.
+- Current working commit: `0639e827a494748809d6269a56d091c3dc78fee0`.
 - Stack: Python 3.12 standard-library server, SQLite, JavaScript, Playwright Core, REA 7.2.0.
 - Setup: `npm install`, then `py -3.12 server.py`; open `http://localhost:3000/`.
 - Existing catalog: 1,066 products, 74 categories, 12 departments, 1,154 local paths.

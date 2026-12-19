@@ -5,7 +5,7 @@ import tempfile
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-FILES = """README.md index.html app.js server.py package_demo.py catalog.json routes.json
+FILES = """.gitattributes README.md index.html app.js server.py package_demo.py catalog.json routes.json
 directory.html analysis.json web-bundle.json REA_ANALYSIS.md verify_routes.py desktop.cjs home_test.cjs
 multi.cjs routes_test.cjs experience.cjs api_test.py menu_test.cjs test_browser.cjs
 catalog_integrity_test.py fresh_clone_test.py
