@@ -1,108 +1,127 @@
-# Snapdeal Reverse Build: Analysis, Architecture & Plan
+# Architecture
 
-> Status: planning (10-minute round). Analysis of snapdeal.com below comes from
-> public knowledge and case studies. The live site could not be fetched from the
-> build container (host blocked), so **verify every tech claim with REA**
-> (`capture_browser_scenario` / passive capture) before building against it.
+A Snapdeal-style storefront rebuilt as one lightweight Python server, with **Smart Price History** as the new feature. Live on Render: https://snapdeal-backend-yuwl.onrender.com
 
-## 1. What Snapdeal actually does (business analysis)
+PNG versions of the diagrams for slides are in [`docs/`](docs/).
 
-| Aspect | Snapdeal |
+## System overview
+
+```mermaid
+flowchart TB
+    user["Shopper<br/>desktop · tablet · phone"]
+
+    subgraph browser["Browser"]
+        ui["index.html + app.js<br/>vanilla JS single-page app<br/>client-side router (History API)"]
+        chart["Smart Price History<br/>SVG chart · Buy-or-Wait verdict"]
+        ls[("localStorage<br/>price alerts · reviews · questions<br/>recent searches · recently viewed")]
+        ui --- chart
+        ui --- ls
+    end
+
+    subgraph render["Render web service (free plan)"]
+        server["server.py<br/>Python 3.12 standard library<br/>ThreadingHTTPServer"]
+        catalog[("catalog.json<br/>1,066 products · 74 categories")]
+        routes[("routes.json<br/>1,154 page paths")]
+        assets[("assets/<br/>product photos · banners · logo")]
+        db[("SQLite · store.sqlite3<br/>guest sessions · cart<br/>shortlist · orders")]
+        server -->|"loaded at startup"| catalog
+        server -->|"loaded at startup"| routes
+        server --> assets
+        server <-->|"atomic, version-checked writes"| db
+    end
+
+    user --> ui
+    ui -->|"GET pages, app.js, images"| server
+    ui <-->|"JSON REST /api/*<br/>cookie: demo_sid"| server
+```
+
+One process serves the pages, the images and the API. Product data ships with the app; only guest sessions and demo orders are written to SQLite.
+
+## Request flow: add to cart
+
+```mermaid
+sequenceDiagram
+    participant B as Browser (app.js)
+    participant S as server.py
+    participant D as SQLite
+
+    B->>S: GET /api/state (cookie demo_sid)
+    S->>D: find session (create one if new)
+    D-->>S: cart, shortlist, version
+    S-->>B: 200 {cart, saved, version}
+
+    B->>S: PUT /api/state {cart, saved, version}
+    S->>S: validate product, size, quantity
+    S->>D: BEGIN IMMEDIATE, check version, write
+    alt version matches
+        S-->>B: 200 {version + 1}
+    else another tab changed it
+        S-->>B: 409 "Your cart changed"
+    else session lost (free-tier restart)
+        S->>D: start a fresh guest session with this cart
+        S-->>B: 200 + new cookie
+    end
+
+    B->>S: POST /api/orders {version}
+    S->>S: totals computed on the server
+    S->>D: insert order, clear cart (one transaction)
+    S-->>B: 200 {order id, total}
+```
+
+## Smart Price History
+
+```mermaid
+flowchart LR
+    listing["Real listing price<br/>(from Snapdeal snapshot)"] --> sim["90-day history<br/>today = real price<br/>earlier days = simulated,<br/>per-product level"]
+    sim --> chart["30 / 90-day<br/>SVG chart"]
+    sim --> stats["low · high · average"]
+    stats --> verdict{"Verdict"}
+    verdict -->|"within 3% of 90-day low"| great["Great time to buy"]
+    verdict -->|"≥3% below 90-day average"| good["Good time to buy"]
+    verdict -->|"otherwise"| wait["Consider waiting<br/>+ lowest price and when"]
+    wait --> alert["Price-drop alert<br/>target saved in localStorage"]
+```
+
+Everything except today's price is simulated demo data and is labelled as such on screen. Across the catalogue the verdicts come out at about 10% great, 41% good and 48% wait.
+
+**In production:** a daily job writes each listing's price to a `price_history` table, and alerts are sent by push or WhatsApp. The chart, verdict rules and API stay the same.
+
+## Tech stack
+
+| Layer | Technology |
 |---|---|
-| Model | Pure **marketplace** (third-party sellers, no own inventory) |
-| Positioning | **Value e-commerce**: affordable, mostly unbranded goods (fashion, home, kitchen, accessories) |
-| Target user | Price-sensitive shoppers in **Tier-2/3/4 India**; most orders sit in a low price band |
-| Key levers | Low prices, deals/offers, COD, wide pincode coverage, mobile app first |
-| History | Founded 2010 as a deals site, then a marketplace. #3 behind Flipkart/Amazon by 2016. The Flipkart merger fell through in 2017, then came "Snapdeal 2.0" (asset-light, value-only) and FreeCharge was sold |
+| Frontend | HTML5, CSS3, vanilla JavaScript (no framework, no build step) |
+| Charts | Hand-drawn SVG |
+| Responsive | CSS media queries at 1000 / 900 / 740 / 700px |
+| Backend | Python 3.12 standard library only (`http.server`), no pip packages |
+| Database | SQLite (sessions, cart, shortlist, orders); products in `catalog.json` |
+| Sessions | HttpOnly cookie `demo_sid`, SameSite=Lax, 7 days, guest only |
+| Hosting | Render free web service (`render.yaml`, health check `/api/products/0`) |
+| Reverse engineering | REA 7.2.0: `analysis.json` (static), `web-bundle.json` (browser capture) |
+| Tests | Python API, catalog and route checks; Playwright browser suites over all 1,154 routes |
 
-### Why they lost sales to competitors
-- **Meesho**: zero seller commission, **social/reseller commerce** (WhatsApp sharing), and a vernacular UI. It took Snapdeal's exact value/Tier-2 segment.
-- **Flipkart / Amazon**: faster delivery, trust (assured/Prime), **vernacular + voice search**, and big sale events (BBD, GIF).
-- **Snapdeal's gaps**: weak trust signals and quality perception, slower delivery, no social or community loop.
+## API
 
-## 2. Snapdeal page anatomy (what we must clone)
-
-1. **Top bar**: app download, help, "Sell on Snapdeal"
-2. **Header**: logo, big **search bar with autosuggest**, Cart, Sign In (OTP login)
-3. **Left category menu** (mega-menu: Men's Fashion, Women's Fashion, Home & Kitchen, Toys, Beauty, Electronics…)
-4. **Hero banner carousel** + offer tiles
-5. **Product rails**: "Trending Products", "Recently Viewed", category rails (card = image, title, MRP strike-through, price, % off, rating)
-6. **Listing page (PLP)**: filters (price slider, brand, rating, discount, size/colour), sort, infinite scroll / pagination
-7. **Product page (PDP)**: image gallery and zoom, price block, **pincode delivery check**, COD availability, size picker, Add to Cart / Buy Now, seller info, highlights, reviews
-8. **Cart & Checkout**: address, payment (COD, UPI, cards), order summary
-9. **Account**: orders, wishlist, addresses
-10. **Footer**: policies, payment icons, top searches (an SEO link farm)
-
-## 3. Snapdeal's likely stack (to verify with REA)
-
-| Layer | Public signals |
-|---|---|
-| Frontend | Mostly **server-rendered pages** (Java/JSP-style templates) with **jQuery** + custom JS; separate mobile web |
-| Static/CDN | `*.sdlcdn.com` image/static CDN (e.g. `g.sdlcdn.com`, `n*.sdlcdn.com`), Akamai edge |
-| Backend | **Java / Spring** microservices |
-| Data | MySQL, **Aerospike** (public case study: cart/session/user data), Kafka for events |
-| Search | Solr/Elasticsearch-based in-house search + autosuggest |
-| Analytics | GTM / GA, internal tracking pixels |
-
-**REA verification tasks** (skill installed at `.claude/skills/reverse-engineer-anything`):
-- [ ] Passive capture of the homepage, search, PLP, PDP and cart → list API endpoints and JSON shapes (pass the API origins in `allowed_origins`)
-- [ ] `analyze_javascript_application` on the downloaded JS bundles → libraries, autosuggest and pincode logic
-- [ ] Record the search → PDP → add-to-cart flow with `capture_browser_scenario`
-
-## 4. Our reverse-build stack
-
-| Layer | Choice | Why |
+| Method | Path | Purpose |
 |---|---|---|
-| Framework | **Next.js 15 (App Router) + TypeScript** | SSR/ISR like Snapdeal's SEO-heavy pages, fast to build |
-| UI | **Tailwind CSS** + shadcn/ui, Embla carousel | Pixel-close clone quickly |
-| State | Zustand (cart, UI) + TanStack Query | Simple client state + cached fetching |
-| API | Next.js Route Handlers (REST, `/api/*`) | Mirrors the captured Snapdeal endpoints, one deployable |
-| DB | **PostgreSQL + Prisma** (SQLite for local dev) | Products, categories, users, orders, group deals |
-| Search | **Meilisearch** (fallback: Postgres full-text) | Typo-tolerant autosuggest + faceted filters |
-| Cache/session | Redis (optional) | Cart/session, like Aerospike's role |
-| Auth | OTP-style login (mock OTP) via NextAuth credentials | Matches Snapdeal sign-in |
-| Payments | Razorpay **test mode** + COD | Indian payment flow |
-| Images | Placeholder/seeded images, `next/image` | Don't hotlink or copy Snapdeal assets |
-| Deploy | Vercel + Neon/Supabase Postgres | Free tier, quick demo |
+| GET | `/api/products?q=` | Catalogue and search |
+| GET | `/api/products/:id` | One product |
+| GET | `/api/categories` | Department to category map |
+| GET, PUT | `/api/state` | Cart and shortlist, version-checked |
+| GET, POST | `/api/orders` | Demo order history, place a demo order |
 
-### Folder structure
-```
-app/
-  (shop)/page.tsx              # Home
-  (shop)/search/page.tsx       # PLP + filters
-  (shop)/product/[slug]/page.tsx
-  (shop)/cart/page.tsx
-  (shop)/checkout/page.tsx
-  (shop)/deal/[id]/page.tsx    # NEW: group deal page
-  api/{products,search,suggest,cart,pincode,orders,deals}/route.ts
-components/ header/ home/ product/ plp/ cart/ deal/
-lib/ db.ts search.ts cart-store.ts
-prisma/ schema.prisma seed.ts
-```
+## Deployment and data
 
-### Data model (core)
-`User, Address, Category(tree), Product, ProductVariant, Seller, Review, Cart, CartItem, Order, OrderItem, Pincode, GroupDeal, GroupDealMember`
+| Data | Stored in | Lifetime on Render free plan |
+|---|---|---|
+| Products, routes, images | Repository files | Permanent (ship with each deploy) |
+| Sessions, cart, shortlist, orders | SQLite on the instance disk | Reset when the service sleeps, restarts or redeploys |
+| Price alerts, reviews, recent searches | Visitor's browser | Until the browser storage is cleared |
 
-## 5. New feature: **"Team Deal" (group buy, share & save)**
+To keep orders across restarts, add a Render persistent disk and set `STORE_DB=/var/data/store.sqlite3`; the server already reads it. To scale beyond one instance, move sessions and orders to PostgreSQL.
 
-**Why this one:** Snapdeal's buyers are price-driven Tier-2/3 shoppers. That segment was won by **social commerce**: Meesho's WhatsApp reselling, DealShare's group buying, and Pinduoduo's team purchase in China. Snapdeal never built a viral/social loop. Team Deal turns every buyer into a marketer at zero ad cost.
+The Vercel deployment runs the same code as serverless functions with SQLite in per-instance `/tmp`, so carts do not persist across instances. Present from Render.
 
-**How it works**
-1. On the PDP, the user chooses **"Buy with Team: ₹X less"** next to normal Buy Now.
-2. That creates a GroupDeal (needs N = 2–3 members within 24 h) and gives the user a **shareable WhatsApp link**.
-3. Friends join through the link and pay the team price.
-4. If the team fills, every order is confirmed at the discounted price. If the timer expires, buyers get a refund or pay the normal price.
-5. Live countdown + "2 of 3 joined" progress bar. Open public teams let strangers join.
+## What Snapdeal itself runs (observed)
 
-**Business impact:** cheaper customer acquisition (organic shares), higher conversion (urgency + social proof), bigger orders. It directly counters Meesho in Snapdeal's core segment.
-
-**Backup ideas (if judges want another):** vernacular + voice search (Hindi/regional), "Quality Assured" verified-seller badge with easy returns, price-drop alerts on the wishlist.
-
-## 6. Build order (next rounds)
-1. Scaffold Next.js + Tailwind + Prisma, seed ~200 products in 8 categories
-2. Header + search autosuggest + category mega-menu
-3. Home: carousel + product rails
-4. PLP with filters/sort → PDP with pincode check
-5. Cart → checkout (COD + Razorpay test)
-6. **Team Deal** feature (API + PDP button + deal page + share link + countdown)
-7. Polish: responsive/mobile web, loading skeletons, SEO metadata
+From live response headers: AWS CloudFront in front of every host (with bot protection that blocks datacenter traffic), and Gumlet image processing on `*.sdlcdn.com`. Deeper analysis of the live site was blocked by that protection.
