@@ -98,13 +98,9 @@ function showMenu(trigger){
  const a=document.createElement('a')
  a.textContent=entry.label
  a.className=i===0?'groupTitle':entry.label==='View All >'?'allLink':'itemLink'
- if(entry.term)a.href=listingURL(entry.term)
- else{
- a.href=entry.url
- a.rel='noopener noreferrer';a.target='_blank'
- a.title='Open on Snapdeal in a new tab'
- a.setAttribute('aria-label',entry.label+' (opens on Snapdeal)')
- }
+ const menuTerm=entry.term||new URL(entry.url,location.origin).searchParams.get('keyword')||entry.label
+ a.href=listingURL(menuTerm)
+ if(!entry.term)a.title='Search local products for '+menuTerm
  section.append(a)
  }
  col.append(section)

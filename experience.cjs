@@ -1,5 +1,5 @@
-const {chromium}=require('playwright-core'),assert=require('assert/strict');
-(async()=>{let b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+const {launchBrowser}=require('./test_browser.cjs'),assert=require('assert/strict');
+(async()=>{let b=await launchBrowser()
 try{
 const p=await b.newPage({viewport:{width:1440,height:960}}),errors=[]
 p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message))

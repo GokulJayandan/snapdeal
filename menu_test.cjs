@@ -1,5 +1,5 @@
-const {chromium}=require('playwright-core'),assert=require('node:assert/strict');
-(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']})
+const {launchBrowser}=require('./test_browser.cjs'),assert=require('node:assert/strict');
+(async()=>{const b=await launchBrowser()
 try{
 const p=await b.newPage({viewport:{width:1264,height:587},deviceScaleFactor:1.5})
 p.setDefaultTimeout(12000);const errors=[]
@@ -24,10 +24,12 @@ for(let i=0;i<12;i++){
  const links=await menu.locator('a').evaluateAll(rows=>rows.map(a=>a.getAttribute('href')))
  assert(links.length>1)
  for(const path of links){
- if(path.startsWith('https://www.snapdeal.com/'))external++
- else{assert(paths.has(path),path);local++}
+ const destination=new URL(path,'http://localhost:3000')
+ if(destination.origin!=='http://localhost:3000')external++
+ else{assert(paths.has(destination.pathname),path);local++}
  }
  await p.keyboard.press('Escape');await menu.waitFor({state:'hidden'})
 }
-assert.deepEqual(errors,[]);console.log('PASS 12 menus',local,'local destinations,',external,'external link labels')
+assert.deepEqual(errors,[]);assert.equal(local,407);assert.equal(external,0)
+console.log('PASS 12 menus',local,'local destinations,',external,'external link labels')
 }finally{await b.close()}})()
