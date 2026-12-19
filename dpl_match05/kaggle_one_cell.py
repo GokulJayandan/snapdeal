@@ -11,8 +11,8 @@ DATA = find_data()
 OUT = '/kaggle/working/submission.csv' if os.path.isdir('/kaggle/working') else 'submission.csv'
 print('DATA =', DATA, '| OUT =', OUT)
 # ---------------- CONFIG (tune these) ----------------
-TOL0       = 0.12   # |beta-alpha|/alpha (INR) <= TOL0 -> 0 (clean)
-TOL1       = 0.18   # TOL0 < drift <= TOL1 -> 1 (dispute); above -> 2 (quarantine)
+TOL0       = 0.08   # |beta-alpha|/alpha (INR) <= TOL0 -> 0 (clean)
+TOL1       = 0.22   # TOL0 < drift <= TOL1 -> 1 (dispute); above -> 2 (quarantine)
 LAG_BETA_Q = 10**9  # beta lag bump (disabled: not supported by leaderboard feedback)
 USE_REGIME = False  # True = measure drift from node x period median (scored 0.39 -> keep False)
 OUT_WIN_BUMP = False  # bump class when entity has a window and alpha ts falls outside it
