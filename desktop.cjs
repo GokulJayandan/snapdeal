@@ -1,10 +1,10 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('assert/strict');
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('assert/strict');
 (async()=>{const browser=await launchBrowser();try{
 for(const width of [1366,1920]){
 const p=await browser.newPage({viewport:{width,height:900}})
 p.setDefaultTimeout(9000)
 const errors=[];p.on('pageerror',e=>errors.push(e.message))
-await p.goto('http://localhost:3000/')
+await p.goto(baseURL+'/')
 await p.fill('#q','Casual Shoes for Men')
 await p.click('#search')
 await p.waitForSelector('article')

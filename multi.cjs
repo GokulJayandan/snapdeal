@@ -1,10 +1,10 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('assert/strict');
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('assert/strict');
 (async()=>{let b=await launchBrowser();try{
 let p=await b.newPage({viewport:{width:1440,height:950}}),errors=[]
 p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
 p.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
 p.setDefaultTimeout(16000)
-await p.goto('http://localhost:3000/');await p.waitForSelector('#hero');await p.waitForTimeout(400);await p.screenshot({path:'newhome.png'})
+await p.goto(baseURL+'/');await p.waitForSelector('#hero');await p.waitForTimeout(400);await p.screenshot({path:'newhome.png'})
 await p.click('#promo');await p.waitForSelector('article');await p.screenshot({path:'newlist.png'})
 for(let i=0;i<12;i++){
 await p.click('#hamburger')

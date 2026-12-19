@@ -1,9 +1,9 @@
-const {launchBrowser}=require('./test_browser.cjs'),assert=require('assert/strict');
+const {launchBrowser,baseURL}=require('./test_browser.cjs'),assert=require('assert/strict');
 (async()=>{let b=await launchBrowser()
 try{
 const p=await b.newPage({viewport:{width:1440,height:960}}),errors=[]
 p.setDefaultTimeout(10000);p.on('pageerror',e=>errors.push(e.message))
-await p.goto('http://localhost:3000/')
+await p.goto(baseURL+'/')
 await p.fill('#q','Headphones');await p.press('#q','Enter')
 await p.waitForSelector('article')
 await p.click('#q');await p.fill('#q','');await p.waitForSelector('#forget');await p.click('#forget')
