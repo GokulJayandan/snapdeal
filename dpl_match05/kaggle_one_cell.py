@@ -11,9 +11,10 @@ DATA = find_data()
 OUT = '/kaggle/working/submission.csv' if os.path.isdir('/kaggle/working') else 'submission.csv'
 print('DATA =', DATA, '| OUT =', OUT)
 # ---------------- CONFIG (tune these) ----------------
-TOL0       = 0.05   # |regime-adjusted drift| <= TOL0  -> 0 (clean)
-TOL1       = 0.12   # TOL0 < drift <= TOL1             -> 1 (dispute); above -> 2 (quarantine)
-LAG_BETA_Q = 300    # beta arrives > this many minutes after alpha -> bump one class
+TOL0       = 0.03   # |beta-alpha|/alpha (INR) <= TOL0 -> 0 (clean)
+TOL1       = 0.08   # TOL0 < drift <= TOL1             -> 1 (dispute); above -> 2 (quarantine)
+LAG_BETA_Q = 10**9  # beta lag bump (disabled: not supported by leaderboard feedback)
+USE_REGIME = False  # True = measure drift from node x period median (scored 0.39 -> keep False)
 OUT_WIN_BUMP = False  # bump class when entity has a window and alpha ts falls outside it
 PERIOD_DAYS = 5     # regime period length
 # -----------------------------------------------------
@@ -73,7 +74,7 @@ print('beta linked:', m.ts_b.notna().mean(), '| gamma linked:', m.node_id.notna(
 m['period'] = ((m.ts - pd.Timestamp('2025-08-01')).dt.days // PERIOD_DAYS).clip(lower=0)
 m['regime'] = m.groupby(['node_id','period']).rd.transform('median')
 m['regime'] = m.regime.fillna(m.groupby('period').rd.transform('median')).fillna(m.rd.median())
-m['res'] = (m.rd - m.regime).abs()
+m['res'] = (m.rd - m.regime).abs() if USE_REGIME else m.rd.abs()
 
 
 def triage(df, tol0=TOL0, tol1=TOL1):
